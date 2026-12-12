@@ -919,30 +919,52 @@ else
                                 <option value="Minor">@T("Common.Minor")</option>
                             </select>
                         </div>
-                        <div class="qc-defect-field" style="flex:0 0 110px">
-                            <label class="qc-defect-lbl">@T("InspectionQC.Capture")</label>
+                    </div>
+
+                    @* Ảnh lỗi hiện lớn + khoanh vòng tròn (defect-annotate.js); ảnh chỉ upload khi bấm Add *@
+                    <div class="qc-defect-capture">
+                        <label class="qc-defect-lbl">@T("InspectionQC.Capture")</label>
+                        @if (!string.IsNullOrEmpty(_newDefectLocal))
+                        {
+                            <div class="qc-annot-wrap">
+                                <canvas id="@AnnotCanvasId" class="qc-annot-canvas"></canvas>
+                                <button type="button" class="qc-defect-capture-clear" title="@T("InspectionQC.RemovePhoto")"
+                                        @onclick="ClearNewDefectPhoto" disabled="@_addingDefect">✕</button>
+                            </div>
+                            <div class="qc-annot-hint">@T("InspectionQC.TapToCircle")</div>
+                            <div class="qc-annot-tools">
+                                <span class="qc-annot-tool on">
+                                    <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#e53935" stroke-width="2.4"/></svg>
+                                    @T("InspectionQC.Circle")
+                                </span>
+                                <label class="qc-annot-size">
+                                    <span>@T("InspectionQC.CircleSize")</span>
+                                    <input type="range" min="3" max="45" step="1" value="@_annotSize"
+                                           @oninput="OnAnnotSize"/>
+                                </label>
+                                <button type="button" class="qc-annot-tool" @onclick="AnnotUndo" disabled="@_addingDefect">↶ @T("InspectionQC.Undo")</button>
+                                <button type="button" class="qc-annot-tool" @onclick="AnnotClear" disabled="@_addingDefect">🗑 @T("InspectionQC.ClearCircles")</button>
+                            </div>
+                        }
+                        else
+                        {
                             <label class="qc-defect-capture-box">
-                                @if (!string.IsNullOrEmpty(_uploadingKey) && _uploadingKey == "NewDefect")
+                                @if (_uploadingKey == "NewDefect")
                                 {
                                     <div class="qc-photo-spinner"><div class="qc-spinner-ring"></div></div>
                                 }
-                                else if (!string.IsNullOrEmpty(_newDefectPhoto))
-                                {
-                                    <img src="@GetImageUrl(_newDefectPhoto)" class="qc-photo-img"
-                                         style="width:100%;height:100%;object-fit:cover"/>
-                                    <button class="qc-defect-capture-clear"
-                                            @onclick:stopPropagation="true"
-                                            @onclick="() => { _newDefectPhoto = string.Empty; StateHasChanged(); }">✕</button>
-                                }
                                 else
                                 {
-                                    <span style="font-size:24px;color:#c0cce0">📷</span>
+                                    <span class="qc-defect-capture-ico">📷</span>
                                 }
                                 <InputFile OnChange="HandleNewDefectPhoto"
                                            accept="image/*" capture="environment"
                                            style="display:none;position:absolute;inset:0"/>
                             </label>
-                        </div>
+                        }
+                    </div>
+
+                    <div class="qc-defect-form-row">
                         <div class="qc-defect-field" style="flex:0 0 200px">
                             <label class="qc-defect-lbl">@T("InspectionQC.Defect")</label>
                             <select class="qc-select" @bind="_newDefectCode">
@@ -958,8 +980,8 @@ else
                         </div>
                         <div class="qc-defect-field" style="flex:0 0 auto;align-self:flex-end">
                             <button class="qc-defect-add-btn" @onclick="AddDefectRow"
-                                    disabled="@(string.IsNullOrEmpty(_newDefectPhoto) || string.IsNullOrEmpty(_newDefectCode))">
-                                @T("InspectionQC.Add")
+                                    disabled="@(_addingDefect || string.IsNullOrEmpty(_newDefectLocal) || string.IsNullOrEmpty(_newDefectCode))">
+                                @(_addingDefect ? T("InspectionQC.Adding") : T("InspectionQC.Add"))
                             </button>
                         </div>
                     </div>
@@ -1509,6 +1531,8 @@ else
             await JS.InvokeVoidAsync("initSignatureCanvas", "sig-canvas");
         }
         catch { /* canvas chưa có trong DOM — bỏ qua */ }
+
+        await EnsureAnnotCanvasAsync();   // phần F: gắn ảnh lỗi vào canvas khoanh vòng tròn
     }
 
     protected override void Dispose(bool disposing)
@@ -2442,20 +2466,7 @@ else
                 await src.CopyToAsync(ms);
                 bytes = ms.ToArray();
             }
-            using var content2 = new MultipartFormDataContent();
-            var bc = new ByteArrayContent(bytes);
-            bc.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(
-                string.IsNullOrEmpty(file.ContentType) ? "image/jpeg" : file.ContentType);
-            content2.Add(bc, "file", file.Name);
-            var resp = await Http.PostAsync("api/upload/photo", content2);
-            if (!resp.IsSuccessStatusCode)
-            {
-                _saveMsg = T("InspectionQC.UploadFailed", (int)resp.StatusCode);
-                _saveError = true;
-                return "";
-            }
-            var result = await resp.Content.ReadFromJsonAsync<UploadResult>();
-            return result?.Url ?? "";
+            return await UploadBytesAsync(bytes, string.IsNullOrEmpty(file.ContentType) ? "image/jpeg" : file.ContentType, file.Name);
         }
         catch (Exception ex)
         {
@@ -2463,6 +2474,24 @@ else
             _saveError = true;
             return "";
         }
+    }
+
+    /// <summary>POST ảnh (bytes) lên api/upload/photo, trả URL; lỗi thì ghi _saveMsg và trả "".</summary>
+    async Task<string> UploadBytesAsync(byte[] bytes, string contentType, string fileName)
+    {
+        using var content2 = new MultipartFormDataContent();
+        var bc = new ByteArrayContent(bytes);
+        bc.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(contentType);
+        content2.Add(bc, "file", fileName);
+        var resp = await Http.PostAsync("api/upload/photo", content2);
+        if (!resp.IsSuccessStatusCode)
+        {
+            _saveMsg = T("InspectionQC.UploadFailed", (int)resp.StatusCode);
+            _saveError = true;
+            return "";
+        }
+        var result = await resp.Content.ReadFromJsonAsync<UploadResult>();
+        return result?.Url ?? "";
     }
 
     // Dùng cho các chỗ inline lambda cần ReadFileAsDataUrl
@@ -2567,41 +2596,104 @@ else
     // ─────────── DEFECT FORM (UI mới: dropdown + capture + remark + Add) ───────────
     string _newDefectType   = "Critical";
     string _newDefectCode   = "";
-    string _newDefectPhoto  = "";
     string _newDefectRemark = "";
+    // Ảnh lỗi vừa chụp: giữ ở trình duyệt (data URL) để khoanh vòng tròn; chỉ upload khi bấm Add
+    string _newDefectLocal  = "";
+    bool   _addingDefect;
+    int    _annotSize       = 12;          // bán kính vòng tròn, % cạnh ngắn của ảnh
+    const string AnnotCanvasId = "qc-defect-annot";
 
     async Task HandleNewDefectPhoto(InputFileChangeEventArgs e)
     {
+        if (e.File == null) return;
         _uploadingKey = "NewDefect"; StateHasChanged();
         try
         {
-            var url = await UploadPhoto(e);
-            if (!string.IsNullOrEmpty(url))
+            // Đọc hết file ngay (như UploadPhoto) rồi mới render lại, tránh mất thẻ <input> của InputFile
+            var file = await ImageShrink.ShrinkAsync(e.File);
+            byte[] bytes;
+            await using (var src = file.OpenReadStream(10 * 1024 * 1024))
+            using (var ms = new MemoryStream())
             {
-                _newDefectPhoto = url;
+                await src.CopyToAsync(ms);
+                bytes = ms.ToArray();
             }
+            var ct = string.IsNullOrEmpty(file.ContentType) ? "image/jpeg" : file.ContentType;
+            _newDefectLocal = $"data:{ct};base64,{Convert.ToBase64String(bytes)}";
         }
         catch (Exception ex) { _saveMsg = T("InspectionQC.PhotoError", ex.Message); _saveError = true; }
         finally { _uploadingKey = ""; StateHasChanged(); }
     }
 
-    void AddDefectRow()
+    /// <summary>Gắn ảnh vào canvas sau khi render (canvas mới tạo, hoặc tạo lại khi quay lại bước F).</summary>
+    async Task EnsureAnnotCanvasAsync()
     {
-        if (string.IsNullOrEmpty(_newDefectPhoto)) return;
-        // Mỗi row UI = 1 QcDefect với 1 ảnh + 1 remark — DB schema giữ nguyên
-        _data.Defects.Add(new QcDefect
+        if (string.IsNullOrEmpty(_newDefectLocal)) return;
+        try
         {
-            Type       = _newDefectType,
-            DefectCode = _newDefectCode,
-            Photos     = new List<string> { _newDefectPhoto },
-            Remarks    = new List<string> { _newDefectRemark ?? "" }
-        });
-        // Reset form
-        _newDefectPhoto  = "";
-        _newDefectCode   = "";
-        _newDefectRemark = "";
-        RecalcDefectCounts();
-        StateHasChanged();
+            if (!await JS.InvokeAsync<bool>("defectAnnotate.has", AnnotCanvasId))
+                await JS.InvokeAsync<bool>("defectAnnotate.init", AnnotCanvasId, _newDefectLocal, _annotSize / 100.0);
+        }
+        catch { /* canvas chưa có trong DOM (đang ở bước khác) */ }
+    }
+
+    async Task OnAnnotSize(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var v)) return;
+        _annotSize = v;
+        await JS.InvokeVoidAsync("defectAnnotate.setSize", AnnotCanvasId, v / 100.0);
+    }
+
+    async Task AnnotUndo()  => await JS.InvokeVoidAsync("defectAnnotate.undo", AnnotCanvasId);
+    async Task AnnotClear() => await JS.InvokeVoidAsync("defectAnnotate.clear", AnnotCanvasId);
+
+    async Task ClearNewDefectPhoto()
+    {
+        _newDefectLocal = "";
+        try { await JS.InvokeVoidAsync("defectAnnotate.reset", AnnotCanvasId); } catch { }
+    }
+
+    async Task AddDefectRow()
+    {
+        if (_addingDefect || string.IsNullOrEmpty(_newDefectLocal)) return;
+        _addingDefect = true; StateHasChanged();
+        try
+        {
+            // Ảnh xuất từ canvas đã "in" vòng tròn; không có vòng tròn thì gửi ảnh gốc
+            string dataUrl = _newDefectLocal;
+            try
+            {
+                if (await JS.InvokeAsync<int>("defectAnnotate.count", AnnotCanvasId) > 0)
+                {
+                    var merged = await JS.InvokeAsync<string>("defectAnnotate.exportJpeg", AnnotCanvasId, 0.9);
+                    if (!string.IsNullOrEmpty(merged)) dataUrl = merged;
+                }
+            }
+            catch { /* JS lỗi → vẫn gửi ảnh gốc */ }
+
+            var comma = dataUrl.IndexOf(',');
+            var ct = dataUrl.StartsWith("data:") && dataUrl.IndexOf(';') > 5 ? dataUrl[5..dataUrl.IndexOf(';')] : "image/jpeg";
+            var bytes = Convert.FromBase64String(dataUrl[(comma + 1)..]);
+            var ext = ct.Contains("png") ? "png" : "jpg";
+            var url = await UploadBytesAsync(bytes, ct, $"defect_{DateTime.Now:yyyyMMddHHmmss}.{ext}");
+            if (string.IsNullOrEmpty(url)) return;   // lỗi đã ghi vào _saveMsg; giữ nguyên ảnh + vòng tròn để thử lại
+
+            // Mỗi row UI = 1 QcDefect với 1 ảnh + 1 remark — DB schema giữ nguyên
+            _data.Defects.Add(new QcDefect
+            {
+                Type       = _newDefectType,
+                DefectCode = _newDefectCode,
+                Photos     = new List<string> { url },
+                Remarks    = new List<string> { _newDefectRemark ?? "" }
+            });
+            // Reset form
+            await ClearNewDefectPhoto();
+            _newDefectCode   = "";
+            _newDefectRemark = "";
+            RecalcDefectCounts();
+        }
+        catch (Exception ex) { _saveMsg = T("InspectionQC.UploadError", ex.Message); _saveError = true; }
+        finally { _addingDefect = false; StateHasChanged(); }
     }
 
     void RemoveDefectRow(QcDefect row)
@@ -4520,12 +4612,15 @@ else
     .qc-defect-form .qc-select:focus {
         border-color: #2D7DD2;
     }
+    .qc-defect-capture { margin: 12px 0 4px; }
     .qc-defect-capture-box {
         display: flex;
         align-items: center;
         justify-content: center;
         position: relative;
-        height: 80px;
+        width: 100%;
+        max-width: 560px;
+        aspect-ratio: 16 / 10;
         background: #f0f5ff;
         border: 2px dashed #b0c8f0;
         border-radius: 8px;
@@ -4544,6 +4639,48 @@ else
         cursor: pointer;
         line-height: 1;
     }
+    .qc-defect-capture-ico { font-size: 40px; color: #c0cce0; }
+    .qc-annot-wrap {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        line-height: 0;
+        box-shadow: 0 1px 4px rgba(0,0,0,.12);
+    }
+    .qc-annot-wrap .qc-defect-capture-clear { top: 8px; right: 8px; width: 30px; height: 30px; font-size: 14px; }
+    .qc-annot-canvas { display: block; max-width: 100%; cursor: crosshair; touch-action: none; }
+    .qc-annot-hint { font-size: 12px; color: #6b7c9c; margin: 6px 0; }
+    .qc-annot-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        background: #f5f8ff;
+        border: 1px solid #dce6f8;
+        border-radius: 10px;
+        max-width: 560px;
+        box-sizing: border-box;
+    }
+    .qc-annot-tool {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 12px;
+        border: 1px solid #dce6f8;
+        border-radius: 8px;
+        background: #fff;
+        color: #2D7DD2;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .qc-annot-tool.on { border-color: #e53935; color: #e53935; cursor: default; }
+    .qc-annot-size { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 160px; font-size: 13px; color: #1a1a2e; }
+    .qc-annot-size input[type=range] { flex: 1; min-width: 100px; accent-color: #e53935; }
     .qc-defect-add-btn {
         height: 38px;
         padding: 0 22px;
@@ -4648,6 +4785,9 @@ else
         .qc-defect-form-row { flex-direction: column; align-items: stretch; }
         .qc-defect-field { flex: 1 1 auto !important; min-width: 0 !important; }
         .qc-defect-add-btn { width: 100%; }
+        .qc-annot-tools { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .qc-annot-tool { justify-content: center; padding: 0 6px; }
+        .qc-annot-size { order: 1; grid-column: 1 / -1; }
         .qc-defect-row-img { width: 60px; height: 60px; }
         .qc-defect-table { font-size: 12px; }
         .qc-defect-table th,

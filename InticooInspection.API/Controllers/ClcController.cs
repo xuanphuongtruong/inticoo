@@ -250,6 +250,256 @@ namespace InticooInspection.API.Controllers
         }
 
         // ═════════════════════════════════════════════════════════════
+        // IMPORT EXCEL — chỉ phần Job request (kế hoạch + giao inspector)
+        // Kết quả kiểm 7 điểm / seal / chữ ký vẫn do inspector làm trên app.
+        // ═════════════════════════════════════════════════════════════
+        static readonly string[] ImportContainerTypes = { "20'GP", "40'GP", "40'HQ", "45'HQ" };   // = ClcOptions.ContainerTypes (Client)
+
+        /// <summary>Giá trị dropdown inspector trong file mẫu: "IP10001 - John Smith" → lấy phần mã trước " - ".</summary>
+        static string InspectorKey(string v) { var i = v.IndexOf(" - ", StringComparison.Ordinal); return (i > 0 ? v[..i] : v).Trim(); }
+
+        // GET api/clc/template
+        [HttpGet("template")]
+        public async Task<IActionResult> DownloadImportTemplate([FromServices] IWebHostEnvironment env, [FromQuery] string? lang)
+        {
+            if (await _access.RequireAsync((ModuleKeys.ContainerLoadingCheck, PermAction.Create)) is { } denied) return denied;
+            var ctx = (await _access.GetAsync())!;
+
+            var custQ = _db.Customers.Where(c => c.IsActive);
+            if (ctx.CustomerScope != null) custQ = custQ.Where(c => ctx.CustomerScope.Contains(c.CustomerId));
+            var customers = await custQ.OrderBy(c => c.CompanyName).Select(c => c.CompanyName).ToListAsync();
+            var vendors = await _db.Vendors.Where(v => v.Status == VendorStatus.Active).OrderBy(v => v.Name).Select(v => v.Name).ToListAsync();
+            var inspectors = await _db.Users.Where(u => u.IsActive && u.InspectorId != null && u.InspectorId != "")
+                .OrderBy(u => u.InspectorId).Select(u => u.InspectorId + " - " + u.FullName).ToListAsync();
+
+            return ImportHelper.ServeTemplate(env, "ClcJobs_Import_Template.xlsx", lang, enrich: wb =>
+                ImportTemplateLists.Apply(wb,
+                    new Dictionary<string, List<string>> { ["Customers"] = customers, ["Vendors"] = vendors, ["Inspectors"] = inspectors },
+                    new[] { ("Jobs", "CustomerName", "Customers"), ("Jobs", "VendorName", "Vendors"), ("Jobs", "Inspector", "Inspectors") }));
+        }
+
+        // POST api/clc/import — sheet Jobs (1 dòng = 1 job) + sheet Products (nối theo JobRef)
+        [HttpPost("import")]
+        [RequestSizeLimit(20 * 1024 * 1024)]
+        public async Task<IActionResult> Import(IFormFile file)
+        {
+            if (await _access.RequireAsync((ModuleKeys.ContainerLoadingCheck, PermAction.Create)) is { } denied) return denied;
+            var ctx = (await _access.GetAsync())!;
+            var validateError = ImportHelper.ValidateFile(file);
+            if (validateError != null) return validateError;
+
+            var jobs = new List<(int Row, string? Ref, ClcDto Dto, string? Customer, string? Vendor, string? Inspector, List<string> Errs)>();
+            var productsByRef = new Dictionary<string, List<ClcProductDto>>(StringComparer.OrdinalIgnoreCase);
+            var productErrs = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            var warnings = new List<string>();
+            try
+            {
+                using var stream = file.OpenReadStream();
+                using var wb = new ClosedXML.Excel.XLWorkbook(stream);
+                var sheet = ImportHelper.FindSheet(wb, "Jobs");
+                if (sheet == null) return BadRequest(new { success = false, message = "Sheet 'Jobs' not found." });
+                var map = ImportHelper.ReadHeaderMap(sheet, 1);
+                string[] required = { "JobRef", "CustomerName", "VendorName", "ContainerNo", "ContainerType", "PoNumber", "PlannedLoadingDate" };
+                var missing = required.Where(h => !map.ContainsKey(h)).ToList();
+                if (missing.Count > 0)
+                    return BadRequest(new { success = false, message = $"Missing required columns: {string.Join(", ", missing)}" });
+
+                int last = sheet.LastRowUsed()?.RowNumber() ?? 0;
+                for (int r = 2; r <= last; r++)
+                {
+                    string? S(string k) => ImportHelper.GetStr(sheet, r, map, k);
+                    var errs = new List<string>();
+                    string? Tm(string k)
+                    {
+                        var v = ImportHelper.GetTime(sheet, r, map, k, out var bad);
+                        if (bad) errs.Add($"{k} must be a time HH:mm (e.g. 08:30).");
+                        return v;
+                    }
+                    DateTime? Dt(string k)
+                    {
+                        var v = ImportHelper.GetDate(sheet, r, map, k);
+                        if (v == null && S(k) != null) errs.Add($"{k} must be a date yyyy-MM-dd.");
+                        return v;
+                    }
+                    var dto = new ClcDto
+                    {
+                        ContainerNo = S("ContainerNo") ?? "", ContainerType = S("ContainerType") ?? "", PoNumber = S("PoNumber") ?? "",
+                        PlannedLoadingDate = Dt("PlannedLoadingDate"), PlannedStartTime = Tm("PlannedStartTime"), PlannedEndTime = Tm("PlannedEndTime"),
+                        ShipmentReference = S("ShipmentReference"), Destination = S("Destination"), LoadingMethod = S("LoadingMethod"),
+                        TruckNo = S("TruckNo"), LoadingLocation = S("LoadingLocation"), LoadingAddress = S("LoadingAddress"),
+                        CargoDescription = S("CargoDescription"), InspectionDate = Dt("InspectionDate"),
+                        InspectionStartTime = Tm("InspectionStartTime"), InspectionEndTime = Tm("InspectionEndTime"), JobRemarks = S("JobRemarks"),
+                    };
+                    var jobRef = S("JobRef");
+                    var cust = S("CustomerName"); var vend = S("VendorName"); var insp = S("Inspector");
+                    bool empty = jobRef == null && cust == null && vend == null && dto.ContainerNo == "" && dto.PoNumber == "";
+                    if (empty) continue;
+                    jobs.Add((r, jobRef, dto, cust, vend, insp, errs));
+                }
+
+                var psheet = ImportHelper.FindSheet(wb, "Products");
+                if (psheet != null)
+                {
+                    var pmap = ImportHelper.ReadHeaderMap(psheet, 1);
+                    int plast = psheet.LastRowUsed()?.RowNumber() ?? 0;
+                    for (int r = 2; r <= plast; r++)
+                    {
+                        var jr = ImportHelper.GetStr(psheet, r, pmap, "JobRef");
+                        var code = ImportHelper.GetStr(psheet, r, pmap, "ProductCode");
+                        var desc = ImportHelper.GetStr(psheet, r, pmap, "Description");
+                        var cartons = ImportHelper.GetInt(psheet, r, pmap, "PlannedCartons");
+                        var qty = ImportHelper.GetInt(psheet, r, pmap, "PlannedQty");
+                        var unit = ImportHelper.GetStr(psheet, r, pmap, "Unit");
+                        if (jr == null && code == null && desc == null && cartons == null && qty == null) continue;
+                        if (jr == null) { warnings.Add($"Products row {r}: JobRef is empty, row ignored."); continue; }
+                        if (!productErrs.ContainsKey(jr)) productErrs[jr] = new();
+                        if (code == null) { productErrs[jr].Add($"Products row {r}: ProductCode is required."); continue; }
+                        if (cartons < 0 || qty < 0) { productErrs[jr].Add($"Products row {r}: quantities cannot be negative."); continue; }
+                        if (!productsByRef.TryGetValue(jr, out var list)) productsByRef[jr] = list = new();
+                        list.Add(new ClcProductDto { ProductCode = code, Description = desc, PlannedCartons = cartons ?? 0, PlannedQty = qty ?? 0, Unit = unit ?? "pcs" });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { success = false, message = $"Failed to read Excel: {ex.Message}" });
+            }
+
+            if (jobs.Count == 0) return BadRequest(new { success = false, message = "No data rows found." });
+
+            // Danh bạ để tra mã / tên / tên viết tắt (giống import Product) + lấy liên hệ, địa chỉ như ClcWizard
+            var customers = await _db.Customers.AsNoTracking().ToListAsync();
+            var vendors = await _db.Vendors.AsNoTracking().ToListAsync();
+            var inspectors = await _db.Users.AsNoTracking().Where(u => u.InspectorId != null && u.InspectorId != "")
+                .Select(u => new { u.Id, u.InspectorId, u.UserName, u.Email, u.FullName, u.IsActive }).ToListAsync();
+            var productNames = (await _db.Products.AsNoTracking()
+                    .Select(p => new { p.ProductCode, p.ItemNumber, p.ProductName }).ToListAsync())
+                .SelectMany(p => new[] { (Key: p.ProductCode, p.ProductName), (Key: p.ItemNumber, p.ProductName) })
+                .Where(x => !string.IsNullOrWhiteSpace(x.Key))
+                .GroupBy(x => x.Key!.Trim(), StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First().ProductName, StringComparer.OrdinalIgnoreCase);
+            // Job chưa Submitted cùng Container + PO → coi là trùng
+            var openJobs = (await _db.ContainerChecks.AsNoTracking().Where(c => c.Status != ClcStatus.Submitted)
+                    .Select(c => new { c.ContainerNo, c.PoNumber, c.JobNumber }).ToListAsync())
+                .GroupBy(c => $"{c.ContainerNo.Trim().ToUpperInvariant()}|{c.PoNumber.Trim().ToUpperInvariant()}")
+                .ToDictionary(g => g.Key, g => g.First().JobNumber);
+
+            static string Addr(params string?[] parts) => string.Join(", ", parts.Where(x => !string.IsNullOrWhiteSpace(x)));
+            // Tra lần lượt theo từng trường (mã → tên → tên viết tắt); khớp nhiều bản ghi ở cùng trường → ambiguous
+            static T? Find<T>(List<T> src, string key, out bool ambiguous, params Func<T, string?>[] fields) where T : class
+            {
+                ambiguous = false;
+                foreach (var f in fields)
+                {
+                    var hits = src.Where(x => string.Equals(f(x)?.Trim(), key, StringComparison.OrdinalIgnoreCase)).Take(2).ToList();
+                    if (hits.Count > 1) { ambiguous = true; return null; }
+                    if (hits.Count == 1) return hits[0];
+                }
+                return null;
+            }
+
+            var errors = new List<ImportRowError>();
+            var seenRefs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var seenContainers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int created = 0;
+            foreach (var (row, jobRef, d, custKey, vendKey, inspKey, errs) in jobs)
+            {
+                if (jobRef == null) errs.Add("JobRef is required.");
+                else if (!seenRefs.Add(jobRef)) errs.Add($"Duplicate JobRef '{jobRef}' in file.");
+
+                if (custKey == null) errs.Add("Customer is required.");
+                else
+                {
+                    var c = Find(customers, custKey, out var amb, x => x.CustomerId, x => x.CompanyName, x => x.ShortName);
+                    if (amb) errs.Add($"Customer '{custKey}' matches several customers; use the full company name.");
+                    else if (c == null) errs.Add($"Customer '{custKey}' not found (tried CustomerId / CompanyName / ShortName).");
+                    else if (ctx.CustomerScope != null && !ctx.CustomerScope.Contains(c.CustomerId)) errs.Add($"You do not have access to customer '{custKey}'.");
+                    else
+                    {
+                        d.CustomerCode = c.CustomerId; d.CustomerName = c.CompanyName; d.CustomerContact = c.ContactPerson;
+                        d.CustomerPhone = c.Mobile ?? c.Phone; d.CustomerEmail = c.Email;
+                        d.CustomerAddress = Addr(c.Address1, c.Address2, c.City, c.State, c.Country);
+                    }
+                }
+                if (vendKey == null) errs.Add("Supplier / Factory is required.");
+                else
+                {
+                    var v = Find(vendors, vendKey, out var amb, x => x.Code, x => x.Name, x => x.ShortName);
+                    if (amb) errs.Add($"Vendor '{vendKey}' matches several suppliers; use the full name.");
+                    else if (v == null) errs.Add($"Vendor '{vendKey}' not found (tried Code / Name / ShortName).");
+                    else
+                    {
+                        d.VendorCode = v.Code; d.VendorName = v.Name; d.VendorContact = v.ContactName;
+                        d.VendorPhone = v.ContactPhone ?? v.Phone; d.VendorEmail = v.ContactEmail;
+                        d.VendorAddress = Addr(v.Address1, v.Address2, v.City, v.State, v.Country);
+                        if (string.IsNullOrWhiteSpace(d.LoadingAddress)) d.LoadingAddress = d.VendorAddress;
+                    }
+                }
+                if (inspKey != null)
+                {
+                    var k = InspectorKey(inspKey);
+                    var u = Find(inspectors, k, out var amb, x => x.InspectorId, x => x.UserName, x => x.Email);
+                    if (amb) errs.Add($"Inspector '{inspKey}' matches several users; use the login name or email.");
+                    else if (u == null) errs.Add($"Inspector '{inspKey}' not found (tried InspectorId / UserName / Email).");
+                    else if (!u.IsActive) errs.Add($"Inspector '{inspKey}' is inactive.");
+                    else { d.InspectorId = u.Id; d.InspectorName = u.FullName; }
+                }
+                d.InspectionDate ??= d.PlannedLoadingDate;
+
+                var ct = ImportContainerTypes.FirstOrDefault(t => string.Equals(t, d.ContainerType.Trim(), StringComparison.OrdinalIgnoreCase));
+                if (d.ContainerType != "" && ct == null) errs.Add($"ContainerType '{d.ContainerType}' is not valid. Allowed: {string.Join(", ", ImportContainerTypes)}");
+                else if (ct != null) d.ContainerType = ct;
+
+                if (d.ContainerNo != "" && d.PoNumber != "")
+                {
+                    var key = $"{d.ContainerNo.Trim().ToUpperInvariant()}|{d.PoNumber.Trim().ToUpperInvariant()}";
+                    if (openJobs.TryGetValue(key, out var jn)) errs.Add($"Container {d.ContainerNo} / PO {d.PoNumber} already has an open job ({jn}).");
+                    else if (!seenContainers.Add(key)) errs.Add($"Duplicate Container {d.ContainerNo} / PO {d.PoNumber} in file.");
+                }
+
+                if (jobRef != null)
+                {
+                    if (productErrs.TryGetValue(jobRef, out var pe)) errs.AddRange(pe);
+                    if (productsByRef.TryGetValue(jobRef, out var prods))
+                    {
+                        foreach (var p in prods)
+                            if (string.IsNullOrWhiteSpace(p.Description) && productNames.TryGetValue(p.ProductCode.Trim(), out var nm)) p.Description = nm;
+                        d.Products = prods;
+                    }
+                }
+
+                var v2 = errs.Count == 0 ? ValidateJob(d) : null;
+                if (v2 != null) errs.Add(v2);
+                if (errs.Count > 0)
+                {
+                    errors.Add(new ImportRowError { Row = row, Key = jobRef ?? d.ContainerNo, Errors = errs });
+                    continue;
+                }
+
+                try
+                {
+                    d.Status = string.IsNullOrWhiteSpace(d.InspectorId) ? ClcStatus.Draft : ClcStatus.Pending;
+                    var c = new ContainerCheck { CreatedById = ctx.User.Id, CreatedAt = DateTime.UtcNow };
+                    c.JobNumber = await NextJobNumberAsync();
+                    Apply(c, d, ctx, job: true, exec: false, allowStatus: new[] { ClcStatus.Draft, ClcStatus.Pending });
+                    _db.ContainerChecks.Add(c);
+                    await _db.SaveChangesAsync();
+                    created++;
+                }
+                catch (Exception ex)
+                {
+                    _db.ChangeTracker.Clear();
+                    errors.Add(new ImportRowError { Row = row, Key = jobRef, Errors = new List<string> { ex.InnerException?.Message ?? ex.Message } });
+                }
+            }
+
+            foreach (var orphan in productsByRef.Keys.Where(k => !jobs.Any(j => string.Equals(j.Ref, k, StringComparison.OrdinalIgnoreCase))))
+                warnings.Add($"Products: JobRef '{orphan}' is not in sheet Jobs, its product rows were ignored.");
+
+            return Ok(new { success = errors.Count == 0, totalRows = jobs.Count, created, failed = errors.Count, warnings, errors });
+        }
+
+        // ═════════════════════════════════════════════════════════════
         // helpers
         // ═════════════════════════════════════════════════════════════
         static bool OutOfScope(AccessContext ctx, ContainerCheck c) =>

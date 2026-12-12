@@ -1,7 +1,7 @@
 namespace InticooInspection.API.Services
 {
     /// <summary>
-    /// Danh mục mã lỗi F01–F12 dùng cho thống kê Top Defect / Annual Defect Breakdown.
+    /// Danh mục mã lỗi F01–F20 dùng cho thống kê Top Defect / Annual Defect Breakdown.
     /// Defect mới chọn mã ngay trên màn QC; defect cũ (chỉ có remark tự do) được suy ra theo từ khóa.
     /// Danh sách phải khớp với InticooInspection.Client.Shared.DefectCodes.
     /// </summary>
@@ -21,25 +21,40 @@ namespace InticooInspection.API.Services
             ("F08", "Missing Parts / Accessories"),
             ("F09", "Assembly Error"),
             ("F10", "Instability / Functional Defect"),
-            ("F11", "Dimension Out of Specification"),
-            ("F12", "Packaging Damage"),
+            ("F11", "Dimension / Weight Out of Specification"),
+            ("F12", "Packaging Damage / Packing Defect"),
+            ("F13", "Rust / Corrosion / Oxidation"),
+            ("F14", "Sharp Edge / Burr / Safety Hazard"),
+            ("F15", "Stain / Dirt / Contamination"),
+            ("F16", "Mould / Mildew / Moisture Damage"),
+            ("F17", "Poor Welding / Joint / Adhesion Defect"),
+            ("F18", "Incorrect Product / Material / Component"),
+            ("F19", "Incorrect / Label / Marking / Instructions"),
+            ("F20", "Other Defects"),
         };
 
         // Thứ tự quan trọng: từ khóa cụ thể đứng trước từ khóa chung ("damage")
         static readonly (string Code, string[] Keywords)[] Rules =
         {
-            ("F12", new[] { "packag", "carton", "box", "label", "shipping mark" }),
+            ("F19", new[] { "label", "marking", "shipping mark", "instruction", "manual" }),
+            ("F12", new[] { "packag", "packing", "carton", "box" }),
+            ("F13", new[] { "rust", "corros", "oxid" }),
+            ("F16", new[] { "mould", "mold", "mildew", "moisture" }),
+            ("F14", new[] { "sharp", "burr", "safety" }),
+            ("F17", new[] { "weld", "adhesion", "delamin" }),
+            ("F15", new[] { "stain", "dirt", "dirty", "contamin" }),
             ("F01", new[] { "scratch", "scuff", "abrasion" }),
             ("F02", new[] { "dent", "deform", "warp", "bent", "bend" }),
             ("F03", new[] { "crack", "break", "broken", "split", "chip" }),
             ("F04", new[] { "colour", "color", "shade", "discolo" }),
-            ("F05", new[] { "finish", "coating", "paint", "rough", "glue", "stain", "dirty", "spot", "bubble", "lacquer", "sanding" }),
-            ("F06", new[] { "material", "fingerjoint", "finger joint", "knot", "wood", "fabric", "leather", "mould", "mold", "rust" }),
+            ("F05", new[] { "finish", "coating", "paint", "rough", "glue", "spot", "bubble", "lacquer", "sanding" }),
+            ("F06", new[] { "material", "fingerjoint", "finger joint", "knot", "wood", "fabric", "leather" }),
             ("F07", new[] { "loose", "screw", "bolt", "hardware", "nut" }),
             ("F08", new[] { "missing" }),
             ("F09", new[] { "assembl", "gap", "align", "misalign", "uneven" }),
             ("F10", new[] { "function", "wobbl", "unstable", "drawer", "hinge", "mechanism" }),
-            ("F11", new[] { "dimension", "size", "oos", "out of spec" }),
+            ("F11", new[] { "dimension", "size", "weight", "oos", "out of spec" }),
+            ("F18", new[] { "wrong", "incorrect" }),   // sau các mã cụ thể: "wrong colour" vẫn về F04
             ("F01", new[] { "damage", "surface" }),
         };
 

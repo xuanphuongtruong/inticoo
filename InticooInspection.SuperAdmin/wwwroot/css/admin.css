@@ -5,7 +5,8 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .shell{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
 .side{background:linear-gradient(180deg,#0a1a3f,#0b2150);color:#c9d6f2;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
 .side .logo{padding:18px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;text-decoration:none!important}
-.side .logo svg{width:38px;height:38px;flex:none}
+.side .logo .logo-card{display:flex;align-items:center;justify-content:center;width:100%;background:#fff;border-radius:10px;padding:8px 12px}
+.side .logo img{display:block;width:100%;max-width:170px;height:auto}
 .side .logo b{display:block;color:#fff;font-size:1.45rem;letter-spacing:.04em;font-weight:800;line-height:1}
 .side .logo small{display:block;font-size:.5rem;letter-spacing:.32em;color:#5ab8f5;font-weight:700;margin-top:3px}
 .side nav{padding:10px;flex:1}

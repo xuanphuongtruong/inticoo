@@ -1281,10 +1281,10 @@
             // Product Spec
             if (data.ProductSpec != null)
             {
-                ProductSpec.SizeL               = data.ProductSpec.SizeL;
-                ProductSpec.SizeW               = data.ProductSpec.SizeW;
-                ProductSpec.SizeH               = data.ProductSpec.SizeH;
-                ProductSpec.Weight              = data.ProductSpec.Weight;
+                ProductSpec.SizeL               = data.ProductSpec.SizeL  ?? 0;
+                ProductSpec.SizeW               = data.ProductSpec.SizeW  ?? 0;
+                ProductSpec.SizeH               = data.ProductSpec.SizeH  ?? 0;
+                ProductSpec.Weight              = data.ProductSpec.Weight ?? 0;
                 ProductSpec.CompareGoldenSample = data.ProductSpec.CompareGoldenSample;
             }
 
@@ -2434,10 +2434,11 @@
     }
     private class ProductSpecDetailDto
     {
-        public double SizeL               { get; set; }
-        public double SizeW               { get; set; }
-        public double SizeH               { get; set; }
-        public double Weight              { get; set; }
+        // Cột DB cho phép null → nullable, nếu không thì job chưa có kích thước sẽ không mở được
+        public double? SizeL              { get; set; }
+        public double? SizeW              { get; set; }
+        public double? SizeH              { get; set; }
+        public double? Weight             { get; set; }
         public bool   CompareGoldenSample { get; set; }
     }
     private class PerformanceTestDto  { public int? MasterId { get; set; } public string? Category { get; set; } public string? TestItem { get; set; } public string? TestProtocol { get; set; } public string? TestRequirement { get; set; } public string? Remark { get; set; } }

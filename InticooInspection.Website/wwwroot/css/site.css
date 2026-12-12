@@ -568,3 +568,15 @@ section.sec{padding:44px 0}section.sec.tight{padding:34px 0}
 .pay-opt .logos{flex-wrap:wrap}
 .review dl{grid-template-columns:max-content minmax(0,1fr)}
 .bottom2 .pay-opts{grid-template-columns:1fr}.bottom2 .pay-opt b{white-space:nowrap}
+/* Logo ảnh (giống app Inspection) + icon gói dạng ảnh — 04/12/2026 */
+.brand img{display:block;height:46px;width:auto;align-self:flex-start}
+.site-footer a.brand img{height:42px}
+.logo-gs img{display:block;height:38px;width:auto}
+.plan .ph .ic img{display:block;width:44px;height:44px}
+.cmp2 .ph-card .ph .ic img{display:block;width:42px;height:42px}
+.plan-opt .ph .ic img{display:block;width:30px;height:30px}
+.plan-opt.biz .ph .ic{background:#e8f0ff}
+.plan-opt.pro .ph .ic{background:#eceaf8}
+.summary .selp .ic{background:#e8f0ff}
+.summary .selp .ic img{display:block;width:28px;height:28px}
+@media (max-width:720px){.brand img{height:38px}.logo-gs img{height:30px}}

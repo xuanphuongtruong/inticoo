@@ -129,8 +129,8 @@ namespace InticooInspection.Client.Shared
 
         public static string DefaultCategory(string? code) => code switch
         {
-            "F04" => "Appearance", "F06" => "Material", "F07" or "F08" => "Hardware / Components",
-            "F10" => "Function", "F11" => "Dimension", "F12" => "Packaging", _ => "Workmanship"
+            "F04" or "F15" => "Appearance", "F06" or "F13" or "F16" or "F18" => "Material", "F07" or "F08" => "Hardware / Components",
+            "F10" => "Function", "F11" => "Dimension", "F12" or "F19" => "Packaging", _ => "Workmanship"
         };
 
         public static string SeverityCss(string? s) => (s ?? "").ToLower();

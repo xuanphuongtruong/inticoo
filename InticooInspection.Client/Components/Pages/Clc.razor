@@ -24,7 +24,11 @@ else
         </div>
         @if (CanCreate)
         {
-            <button class="clc-btn primary btn-add" @onclick='() => Nav.NavigateTo("/clc/new")'>+ @T("Clc.NewJob")</button>
+            <div class="clc-head-actions">
+                @* Import job request từ Excel (sheet Jobs + Products) — mẫu tải tại api/clc/template *@
+                <ImportExcelButton ApiBase="api/clc" TemplateName="ClcJobs_Import_Template.xlsx" OnImported="() => Load(1)" />
+                <button class="clc-btn primary btn-add" @onclick='() => Nav.NavigateTo("/clc/new")'>+ @T("Clc.NewJob")</button>
+            </div>
         }
     </div>
 

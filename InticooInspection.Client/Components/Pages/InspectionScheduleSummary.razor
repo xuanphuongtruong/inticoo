@@ -339,7 +339,7 @@
                 <h1 class="iss-page-title">@T("InspectionScheduleSummary.InspectorSchedule")</h1>
                 <div class="iss-page-sub">@T("InspectionScheduleSummary.ViewAndManageInspectionAssignments")</div>
             </div>
-            @if (_isAdmin)
+            @if (_canPickInspector)
             {
                 <div class="iss-insp-picker">
                     @if (!string.IsNullOrEmpty(_selInspectorId))
@@ -418,7 +418,7 @@
         <!-- HEADER -->
         <div class="iss-header-card">
             <div class="iss-header-top">
-                <div class="iss-sel-title">@(_isAdmin ? (SelectedInspector != null ? T("InspectionScheduleSummary.SelectedInspector") : T("InspectionScheduleSummary.AllInspectors")) : _me != null ? T("InspectionScheduleSummary.MySchedule") : T("InspectionScheduleSummary.Schedule")) · @DateTime.Now.Year</div>
+                <div class="iss-sel-title">@(_canPickInspector ? (SelectedInspector != null ? T("InspectionScheduleSummary.SelectedInspector") : T("InspectionScheduleSummary.AllInspectors")) : _me != null ? T("InspectionScheduleSummary.MySchedule") : T("InspectionScheduleSummary.Schedule")) · @DateTime.Now.Year</div>
                 <div class="iss-year-badge">@DateTime.Now.Year</div>
             </div>
 
@@ -696,6 +696,8 @@
 
     // Admin: chọn inspector để lập kế hoạch / QC: hiển thị thông tin của chính mình
     private bool   _isAdmin;
+    // Admin + vai trò quản lý (QAQCManager, Management) được chọn xem lịch của từng inspector
+    private bool   _canPickInspector;
     private CurrentUserDto? _me;
     private List<JobItem> _allJobsRaw = new();
     private List<InspectorOption> _inspectors = new();
@@ -709,7 +711,7 @@
 
     /// <summary>Lịch đang xem là của ai (QC đăng nhập, hoặc inspector Admin đang chọn).</summary>
     private CurrentUserDto? CurrentScheduleOwner =>
-        _isAdmin
+        _canPickInspector
             ? (SelectedInspector is { } s ? new CurrentUserDto { FullName = s.FullName, InspectorId = s.InspectorId, PhotoUrl = s.PhotoUrl } : null)
             : _me;
 
@@ -1407,6 +1409,7 @@
                     || ((user.IsInRole("Inspector"))
                         && (PageAccess.Can("SummaryInspections", "Create") || PageAccess.Can("SummaryInspections", "Edit")))));
         _isAdmin = user.IsInRole("Admin");
+        _canPickInspector = _isAdmin || user.IsInRole("QAQCManager") || user.IsInRole("Management");
         _hideCustomer = !_isAdmin && user.IsInRole("Inspector");   // Inspector không được xem thông tin khách hàng
 
         if (user.IsInRole("Inspector") || user.IsInRole("Customer"))

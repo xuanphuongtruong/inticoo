@@ -1,6 +1,6 @@
 namespace InticooInspection.Client.Shared
 {
-    /// <summary>Mã lỗi F01–F12 (khớp InticooInspection.API.Services.DefectCatalog).</summary>
+    /// <summary>Mã lỗi F01–F20 (khớp InticooInspection.API.Services.DefectCatalog).</summary>
     public static class DefectCodes
     {
         public static readonly (string Code, string Name)[] All =
@@ -15,8 +15,16 @@ namespace InticooInspection.Client.Shared
             ("F08", "Missing Parts / Accessories"),
             ("F09", "Assembly Error"),
             ("F10", "Instability / Functional Defect"),
-            ("F11", "Dimension Out of Specification"),
-            ("F12", "Packaging Damage"),
+            ("F11", "Dimension / Weight Out of Specification"),
+            ("F12", "Packaging Damage / Packing Defect"),
+            ("F13", "Rust / Corrosion / Oxidation"),
+            ("F14", "Sharp Edge / Burr / Safety Hazard"),
+            ("F15", "Stain / Dirt / Contamination"),
+            ("F16", "Mould / Mildew / Moisture Damage"),
+            ("F17", "Poor Welding / Joint / Adhesion Defect"),
+            ("F18", "Incorrect Product / Material / Component"),
+            ("F19", "Incorrect / Label / Marking / Instructions"),
+            ("F20", "Other Defects"),
         };
 
         /// <summary>Tên lỗi theo ngôn ngữ đang chọn (key "Opt.{tên tiếng Anh}"); giá trị lưu DB vẫn là tên tiếng Anh.</summary>

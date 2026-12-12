@@ -32,6 +32,8 @@
   <ItemGroup>
     <!-- File mẫu Excel import (dịch tiêu đề theo ngôn ngữ người dùng lúc tải — xem Services/ImportTemplateLocalizer.cs) -->
     <None Update="Templates\**\*.xlsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Bản dịch sheet Guide của file mẫu (sinh bởi tools/import_templates/build_templates.py) -->
+    <Content Update="Templates\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

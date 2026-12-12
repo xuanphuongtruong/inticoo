@@ -134,6 +134,7 @@
   "Common.Next": "Seterusnya →",
   "Common.Prev": "← Sebelum",
   "Common.Auto": "Auto",
+
   "Login.PageTitle": "Log masuk - Inticoo Inspection",
   "Login.Title": "Log masuk",
   "Login.Username": "Nama pengguna",
@@ -152,6 +153,7 @@
   "Login.Company": "Syarikat",
   "Login.ChooseCompany": "Akaun ini milik lebih daripada satu syarikat. Sila pilih syarikat anda dan log masuk semula.",
   "Login.Error.CompanyInactive": "Akaun syarikat anda tidak aktif. Sila hubungi sokongan Inticoo.",
+
   "Menu.Dashboard": "Papan pemuka",
   "Menu.JobRequest": "Permintaan Tugasan",
   "Menu.NewInspection": "Pemeriksaan baharu",
@@ -169,12 +171,16 @@
   "Menu.DefectManagement": "Pengurusan kecacatan",
   "Menu.PerformanceTest": "Ujian prestasi",
   "Menu.LoginAccount": "Akaun log masuk",
+
   "Nav.Summary": "Ringkasan",
   "Nav.Defects": "Kecacatan",
+
   "Customers.KpiTotal": "Jumlah",
   "Customers.ChipAll": "Semua",
+
   "Settings.SavedOk": "Perubahan disimpan.",
   "Settings.SaveFailed": "Tidak dapat menyimpan perubahan. Sila cuba lagi.",
+
   "Common.Address": "Alamat",
   "Common.Reset": "Tetapkan semula",
   "Common.DateJoined": "Tarikh Menyertai",
@@ -185,10 +191,12 @@
   "Common.InspectionTypeDisabledNote": "Sesetengah jenis pemeriksaan dinyahaktifkan dalam Tetapan dan tidak boleh dipilih. Sila pilih jenis yang aktif.",
   "Common.AccountStatus": "Status Akaun",
   "Common.AllType": "Semua jenis",
+
   "Menu.Settings": "Tetapan",
   "Menu.InspectionDefectSettings": "Tetapan Pemeriksaan & Pengurusan Kecacatan",
   "Menu.BillingInvoices": "Bil & Invois",
   "Menu.SystemSettings": "Tetapan Sistem",
+
   "Settings.SaveChanges": "Simpan Perubahan",
   "Settings.Enabled": "Dayakan",
   "Settings.Disabled": "Dilumpuhkan",
@@ -342,8 +350,10 @@
   "Settings.NumberFormat": "Format nombor",
   "Settings.DecimalPlaces": "Tempat perpuluhan lalai",
   "Settings.LandingPage": "Halaman pendaratan",
+
   "PerformanceTestMasterAdmin.MTotal": "Jumlah Ujian",
   "PerformanceTestMasterAdmin.MCategories": "Kategori",
+
   "Layout.Menu": "Menu",
   "Layout.ChangePassword": "Tukar kata laluan",
   "Layout.SignOut": "Log keluar",
@@ -352,10 +362,12 @@
   "Layout.CollapseMenu": "Kecilkan menu",
   "Layout.Collapse": "Kecilkan",
   "Layout.Copyright": "© 2026 Inticoo. Hak cipta terpelihara.",
+
   "Role.Admin": "Pentadbir",
   "Role.Inspector": "Pemeriksa",
   "Role.Customer": "Pelanggan",
   "Role.User": "Pengguna",
+
   "ChangePassword.TipUseAtLeast8Characters": "Petua: gunakan sekurang-kurangnya 8 aksara dengan gabungan huruf, nombor dan simbol.",
   "ChangePassword.UpdatePassword": "Kemas kini kata laluan",
   "ChangePassword.Updating": "Sedang mengemas kini...",
@@ -384,6 +396,7 @@
   "ChangePassword.NewPasswordMustBeAtLeast": "Kata laluan baharu mesti sekurang-kurangnya 6 aksara.",
   "ChangePassword.PleaseEnterNewPassword": "Sila masukkan kata laluan baharu.",
   "ChangePassword.PleaseEnterYourCurrentPassword": "Sila masukkan kata laluan semasa.",
+
   "Customers.ThisActionCannotBeUndone": "Tindakan ini tidak boleh dibatalkan.",
   "Customers.AreYouSureYouWantTo": "Adakah anda pasti mahu memadam",
   "Customers.DeleteCustomer": "Padam pelanggan",
@@ -448,6 +461,7 @@
   "Customers.SaveChanges": "Simpan perubahan",
   "Customers.CreateCustomer": "Cipta pelanggan",
   "Customers.EditCustomer": "Sunting pelanggan",
+
   "Dashboard.NoShipmentRecorded": "Tiada penghantaran direkodkan.",
   "Dashboard.OfTotal": "% daripada jumlah",
   "Dashboard.QtyShipped": "Kuantiti dihantar",
@@ -520,6 +534,7 @@
   "Dashboard.KeyVolumeResources": "Volum & Sumber utama",
   "Dashboard.DefectsCAPA": "Kecacatan & CAPA",
   "Dashboard.ContainerLoadingCheckCLC": "Semakan Pemuatan Kontena (CLC)",
+
   "DefectClosureReport.QualityPeopleReliableResultsSustainableSupply": "Insan Berkualiti | Keputusan Boleh Dipercayai | Rantaian Bekalan Mampan",
   "DefectClosureReport.ThankYouForPartneringWithInticoo": "Terima kasih kerana bekerjasama dengan Inticoo.",
   "DefectClosureReport.NoRecurrenceWasObservedDuringFollow": "Tiada pengulangan diperhatikan semasa pemeriksaan susulan.",
@@ -605,6 +620,7 @@
   "DefectClosureReport.CAPAOPEN": "CAPA TERBUKA",
   "DefectClosureReport.CAPAINPROGRESS": "CAPA DALAM PROSES",
   "DefectClosureReport.Loading": "Sedang memuatkan…",
+
   "DefectEdit.Next": "Seterusnya",
   "DefectEdit.CloseDefect": "✓ Tutup kecacatan",
   "DefectEdit.ReopenDefect": "Buka semula kecacatan",
@@ -744,6 +760,7 @@
   "DefectEdit.InspectionLabel": "Pemeriksaan:",
   "DefectEdit.ClearSignaturePersonWillNeedTo": "Kosongkan tandatangan {0}? Orang tersebut perlu menandatangani semula.",
   "DefectEdit.DeleteDefectThisPermanentlyDeletesCAPA": "Padam kecacatan {0}? Ini akan memadam rekod CAPA dan tandatangan secara kekal.",
+
   "DefectInspection.Due": "· Tarikh akhir {0}",
   "DefectInspection.QtyPcsStatus": "Kuantiti: {0} pcs · Status:",
   "DefectInspection.DefectsAreOpenedAutomaticallyWhenQuantity": "Kecacatan dibuka secara automatik apabila kuantiti mencapai had, atau tambah secara manual.",
@@ -756,6 +773,7 @@
   "DefectInspection.InspectionDefectsInticoo": "Kecacatan pemeriksaan - Inticoo",
   "DefectInspection.InProgress": "Dalam proses",
   "DefectInspection.Loading": "Sedang memuatkan…",
+
   "DefectManagement.OpenCAPA": "Buka {0} CAPA",
   "DefectManagement.NewCAPAWillBeOpened": "CAPA baharu akan dibuka:",
   "DefectManagement.Inspections": "pemeriksaan.",
@@ -814,6 +832,7 @@
   "DefectManagement.Show": "Papar",
   "DefectManagement.PerPage": "setiap halaman",
   "DefectManagement.RangeRecords": "{0} – {1} daripada {2} rekod",
+
   "InspectionDetail.NoStepsDefined": "Tiada langkah ditetapkan.",
   "InspectionDetail.Steps": "Langkah ({0})",
   "InspectionDetail.Steps2": "{0} / {1} langkah",
@@ -827,6 +846,7 @@
   "InspectionDetail.InspectionDetailInticoo": "Butiran pemeriksaan - Inticoo",
   "InspectionDetail.UpdatingStep": "Sedang mengemas kini langkah...",
   "InspectionDetail.UpdatingStatus": "Sedang mengemas kini status...",
+
   "InspectionEdit.AddRemark": "Tambah catatan...",
   "InspectionEdit.RemarkEditable": "Catatan (boleh disunting)",
   "InspectionEdit.PerformanceTestRowDetails": "Ujian prestasi — Butiran baris {0}",
@@ -927,6 +947,7 @@
   "InspectionEdit.AutoFilledFromProduct": "Diisi automatik daripada produk",
   "InspectionEdit.AutoFilledWhenSelectingID": "Diisi automatik apabila ID dipilih",
   "InspectionEdit.PackagingIdentification": "Pembungkusan & Pengenalan",
+
   "InspectionNew.AddRemark": "Tambah catatan...",
   "InspectionNew.RemarkEditable": "Catatan (boleh disunting)",
   "InspectionNew.PerformanceTestRowDetails": "Ujian prestasi — Butiran baris {0}",
@@ -1014,6 +1035,7 @@
   "InspectionNew.AutoFilledFromProduct": "Diisi automatik daripada produk",
   "InspectionNew.AutoFilledWhenSelectingID": "Diisi automatik apabila ID dipilih",
   "InspectionNew.PackagingIdentification": "Pembungkusan & Pengenalan",
+
   "InspectionQC.AreYouSureYouWantTo": "Adakah anda pasti mahu keluar?",
   "InspectionQC.ExitInspection": "Keluar pemeriksaan",
   "InspectionQC.InspectionReportPreview": "Pratonton laporan pemeriksaan",
@@ -1210,6 +1232,14 @@
   "InspectionQC.AddPhoto": "Tambah Foto",
   "InspectionQC.FinalResultTitle": "Keputusan Akhir",
   "InspectionQC.SelectTheInspectionResult": "Pilih keputusan pemeriksaan",
+  "InspectionQC.RemovePhoto": "Buang foto",
+  "InspectionQC.TapToCircle": "Ketik pada foto untuk membulatkan kecacatan; seret bulatan untuk mengalihkannya.",
+  "InspectionQC.Circle": "Bulatan",
+  "InspectionQC.CircleSize": "Saiz",
+  "InspectionQC.Undo": "Buat asal",
+  "InspectionQC.ClearCircles": "Kosongkan",
+  "InspectionQC.Adding": "Sedang menambah...",
+
   "InspectionReport.WwwInticooCom": "www.inticoo.com",
   "InspectionReport.ResultsPresentedHereinReflectFindingsAt": "Keputusan yang dibentangkan di sini mencerminkan penemuan pada masa dan tempat pemeriksaan. Laporan ini tidak melepaskan penjual atau pengilang daripada obligasi, dan tidak menjejaskan hak pembeli untuk menuntut kecacatan yang tidak dikenal pasti atau timbul kemudian. Ia bukan bukti penghantaran, dan kelulusan pelanggan diperlukan sebelum pelepasan barang.",
   "InspectionReport.End": "Tamat",
@@ -1349,6 +1379,7 @@
   "InspectionReport.Shape": "Bentuk",
   "InspectionReport.Material": "Bahan",
   "InspectionReport.Hangtag": "Hangtag",
+
   "InspectionScheduleSummary.File": "Fail",
   "InspectionScheduleSummary.ProductReferences": "Rujukan produk",
   "InspectionScheduleSummary.NoJobs": "Tiada tugasan",
@@ -1418,6 +1449,7 @@
   "InspectionScheduleSummary.PPI": "PPI",
   "InspectionScheduleSummary.OverdueInspections": "Pemeriksaan tertunggak",
   "InspectionScheduleSummary.DownloadAll": "Muat turun semua",
+
   "Inspections.ConfirmCancel": "Sahkan pembatalan",
   "Inspections.Cancelling": "Sedang membatalkan...",
   "Inspections.Cancelled": "Dibatalkan",
@@ -1469,6 +1501,7 @@
   "Inspections.AllVendors": "Semua vendor",
   "Inspections.ShowingRange": "Menunjukkan {0}–{1} daripada {2} pemeriksaan",
   "Inspections.PerPage": "{0} setiap halaman",
+
   "InspectorProfile.CV": "CV",
   "InspectorProfile.ProfilePhoto": "Foto profil",
   "InspectorProfile.Attachments": "Lampiran",
@@ -1562,6 +1595,7 @@
   "InspectorProfile.ToolsHardware": "Alatan & Perkakasan",
   "InspectorProfile.CV2": "📄 CV",
   "InspectorProfile.Location": "Lokasi",
+
   "InspectorReview.DefectDetectionRateTotalDefectsFound": "Kadar pengesanan kecacatan = jumlah kecacatan ditemui ÷ jumlah sampel AQL diperiksa × 100.",
   "InspectorReview.AnnualOnTimeInspectionAchievement": "Pencapaian pemeriksaan tepat masa tahunan",
   "InspectorReview.TotalDefectDetectionRate": "Jumlah kadar pengesanan kecacatan",
@@ -1602,11 +1636,13 @@
   "InspectorReview.LatestInspections": "Pemeriksaan Terkini",
   "InspectorReview.NewThisYear": "Baharu tahun ini",
   "InspectorReview.VsLastYear": "berbanding {0}",
+
   "InspectorReviews.ReviewInspectorPerformanceMonthlyYearlyInspectio": "Semak prestasi pemeriksa · Metrik pemeriksaan bulanan & tahunan",
   "InspectorReviews.InspectorReviews": "Semakan pemeriksa",
   "InspectorReviews.InspectorReviewsInticoo": "Semakan pemeriksa - Inticoo",
   "InspectorReviews.Inspectors": "Pemeriksa",
   "InspectorReviews.SearchPlaceholder": "Cari nama, kod, negara pemeriksa...",
+
   "MailSettings.YourEmailGmailCom": "your-email@gmail.com",
   "MailSettings.RecipientEmail": "E-mel penerima",
   "MailSettings.SendTestEmailWithCURRENTSettings": "Hantar e-mel ujian dengan tetapan SEMASA untuk memastikan SMTP berfungsi. Jika baru disimpan, muat semula dahulu supaya tetapan baharu digunakan.",
@@ -1659,6 +1695,7 @@
   "MailSettings.NextNDays": "{0} hari akan datang",
   "MailSettings.ClearDBSettingsAppWillFall": "Kosongkan tetapan DB? Aplikasi akan kembali menggunakan pemboleh ubah persekitaran. Adakah anda pasti?",
   "MailSettings.FailedToLoadSettings": "Gagal memuatkan tetapan:",
+
   "MailTest.FAIL": "❌ GAGAL",
   "MailTest.OK": "✅ OK",
   "MailTest.Error": "Ralat",
@@ -1777,6 +1814,7 @@
   "MailTest.SendReportEmailForInspection": "Hantar e-mel laporan untuk pemeriksaan {0} (#{1})?{2}",
   "MailTest.SendEmailToCustomer": "Hantar e-mel kepada pelanggan {0}?",
   "MailTest.SendEmailToVendor": "Hantar e-mel kepada pembekal {0}?",
+
   "PerformanceTestMasterAdmin.Deleting": "Sedang memadam...",
   "PerformanceTestMasterAdmin.ThisActionCannotBeUndone": "Tindakan ini tidak boleh dibatalkan.",
   "PerformanceTestMasterAdmin.DeleteRecord": "Padam rekod:",
@@ -1822,6 +1860,7 @@
   "PerformanceTestMasterAdmin.OpenFileFailed2": "Gagal membuka fail: {0}",
   "PerformanceTestMasterAdmin.CannotOpenFileServerReturned": "Tidak dapat membuka fail. Pelayan memulangkan {0}.",
   "PerformanceTestMasterAdmin.LastUpdated": "Kemas Kini Terakhir",
+
   "Products.ThisActionCannotBeUndone": "Tindakan ini tidak boleh dibatalkan.",
   "Products.ConfirmDelete": "Sahkan pemadaman",
   "Products.ProductPhoto": "Foto produk",
@@ -1888,6 +1927,7 @@
   "Products.DoNotUseInReport": "Jangan guna dalam laporan",
   "Products.OnlySelectedPhotoInReport": "Hanya foto yang dipilih akan dipaparkan dalam laporan pemeriksaan. Anda masih boleh memuat naik sehingga 8 foto.",
   "Products.Photo": "Foto",
+
   "Users.ThisActionCannotBeUndone": "Tindakan ini tidak boleh dibatalkan.",
   "Users.AreYouSureYouWantTo": "Adakah anda pasti mahu memadam",
   "Users.DeleteAccount": "Padam akaun",
@@ -1972,6 +2012,7 @@
   "Users.AllCountries": "Semua negara",
   "Users.Reset": "Tetapkan semula",
   "Users.TotalAccounts": "Jumlah akaun",
+
   "VendorReview.ClosedCAPAsIssuedCAPAs100": "CAPA ditutup ÷ CAPA dikeluarkan × 100",
   "VendorReview.CAPAClosureRate": "Kadar penutupan CAPA (%)",
   "VendorReview.TotalDefectsTotalShipmentQty100": "Jumlah kecacatan ÷ Jumlah kuantiti penghantaran × 100",
@@ -2035,11 +2076,13 @@
   "VendorReview.VendorQualityMetricsInspectionResults": "Metrik kualiti pembekal & Keputusan pemeriksaan",
   "VendorReview.ContainerLoadingCheck": "Semakan Pemuatan Kontena",
   "VendorReview.VendorPerformanceOverview": "Gambaran Prestasi Vendor",
+
   "VendorReviews.PerformanceOverviewVendorQualityMetricsInspectio": "Gambaran prestasi · Metrik kualiti pembekal & keputusan pemeriksaan",
   "VendorReviews.VendorReviews": "Semakan pembekal",
   "VendorReviews.VendorReviewsInticoo": "Semakan pembekal - Inticoo",
   "VendorReviews.Vendors": "Pembekal",
   "VendorReviews.SearchPlaceholder": "Cari nama, kod, negara pembekal...",
+
   "Vendors.ThisActionCannotBeUndone": "Tindakan ini tidak boleh dibatalkan.",
   "Vendors.AreYouSureYouWantTo": "Adakah anda pasti mahu memadam",
   "Vendors.DeleteVendor": "Padam pembekal",
@@ -2116,12 +2159,15 @@
   "Vendors.DragDropFilesHereOr": "Seret & lepas fail di sini, atau",
   "Vendors.PDFJPGPNGXLSXDOCXMax": "PDF, JPG, PNG, XLSX, DOCX · Maks 20 MB / fail",
   "Vendors.DragDropFactoryEvaluationFilesOr": "Seret & lepas fail penilaian kilang, atau",
+
   "ComboBox.NoMatches": "Tiada padanan",
+
   "CartonPackingEditor.PackingQuantity": "Kuantiti pembungkusan",
   "CartonPackingEditor.EGCarton": "cth. Karton A",
   "CartonPackingEditor.OuterPacking": "Pembungkusan luar",
   "CartonPackingEditor.InnerPacking": "Pembungkusan dalam",
   "CartonPackingEditor.Carton": "Karton {0} / {1}",
+
   "ImportExcelButton.Errors": "Ralat",
   "ImportExcelButton.Identifier": "Pengecam",
   "ImportExcelButton.Row": "Baris",
@@ -2139,15 +2185,19 @@
   "ImportExcelButton.FileIsTooLargeMaximumSize": "Fail terlalu besar. Saiz maksimum ialah {0}MB.",
   "ImportExcelButton.OnlyXlsxOrXlsmFilesAre": "Hanya fail .xlsx atau .xlsm dibenarkan.",
   "ImportExcelButton.CannotDownloadTemplatePleaseContactAdministrator": "Tidak dapat memuat turun templat. Sila hubungi pentadbir.",
+
   "PageAccessGuard.YouDonTHavePermissionTo": "Anda tiada kebenaran untuk melihat halaman ini. Sedang mengubah hala...",
   "PageAccessGuard.AccessDenied": "Akses ditolak",
   "PageAccessGuard.CheckingPermissions": "Sedang menyemak kebenaran...",
+
   "PrintReportButton.PrintOrSaveThisReportAs": "Cetak atau simpan laporan ini sebagai PDF",
   "PrintReportButton.PrintSaveReport": "Cetak / Simpan laporan",
+
   "ReviewDirectory.NoFound": "Tiada {0} ditemui.",
   "ReviewDirectory.Total": "Jumlah {0}",
   "ReviewDirectory.Reset": "Set semula",
   "ReviewDirectory.AllCountries": "Semua negara",
+
   "SignaturePadModal.ByConfirmingYouAgreeThisElectronic": "Dengan mengesahkan, anda bersetuju tandatangan elektronik ini mengikat dari segi undang-undang untuk laporan penutupan kecacatan ini. Masa tandatangan direkodkan.",
   "SignaturePadModal.SignHere": "Tandatangan di sini",
   "SignaturePadModal.EGQAManager": "cth. Pengurus QA",
@@ -2160,6 +2210,7 @@
   "SignaturePadModal.ConfirmSignature": "✓ Sahkan tandatangan",
   "SignaturePadModal.Saving": "Sedang menyimpan…",
   "SignaturePadModal.Signature": "Tandatangan",
+
   "Api.Alternate email is required when 'Use Alternate Email' is selected.": "E-mel alternatif diperlukan apabila 'Gunakan e-mel alternatif' dipilih.",
   "Api.Cannot close a defect whose actions are Not Effective.": "Tidak boleh menutup kecacatan yang tindakannya tidak berkesan.",
   "Api.Cannot delete your own account.": "Tidak boleh memadam akaun anda sendiri.",
@@ -2226,6 +2277,7 @@
   "Api.Verification Date, Verified By and Effectiveness Result are required.": "Tarikh pengesahan, Disahkan oleh dan Keputusan keberkesanan diperlukan.",
   "Api.You do not have permission to view performance reviews.": "Anda tiada kebenaran untuk melihat semakan prestasi.",
   "Api.Your account is not allowed to sign this approval.": "Akaun anda tidak dibenarkan menandatangani kelulusan ini.",
+
   "Status.New": "Baharu",
   "Status.OnGoing": "Sedang berjalan",
   "Status.Completed": "Selesai",
@@ -2264,6 +2316,7 @@
   "Status.Hold": "Tahan",
   "Status.PASS": "LULUS",
   "Status.FAIL": "GAGAL",
+
   "Opt.Workmanship": "Mutu kerja",
   "Opt.Appearance": "Penampilan",
   "Opt.Material": "Bahan",
@@ -2457,6 +2510,17 @@
   "Opt.Turkish": "Turki",
   "Opt.Exporter": "Pengeksport",
   "Opt.Supplier": "Pembekal",
+  "Opt.Dimension / Weight Out of Specification": "Dimensi / Berat di luar spesifikasi",
+  "Opt.Packaging Damage / Packing Defect": "Kerosakan pembungkusan / Kecacatan pembungkusan",
+  "Opt.Rust / Corrosion / Oxidation": "Karat / Kakisan / Pengoksidaan",
+  "Opt.Sharp Edge / Burr / Safety Hazard": "Tepi tajam / Burr / Bahaya keselamatan",
+  "Opt.Stain / Dirt / Contamination": "Kesan kotoran / Kotoran / Pencemaran",
+  "Opt.Mould / Mildew / Moisture Damage": "Kulat / Lapuk / Kerosakan lembapan",
+  "Opt.Poor Welding / Joint / Adhesion Defect": "Kecacatan kimpalan / sambungan / lekatan",
+  "Opt.Incorrect Product / Material / Component": "Produk / Bahan / Komponen salah",
+  "Opt.Incorrect / Label / Marking / Instructions": "Label / Penandaan / Arahan salah",
+  "Opt.Other Defects": "Kecacatan lain",
+
   "Date.MonthShort1": "Jan",
   "Date.MonthShort2": "Feb",
   "Date.MonthShort3": "Mac",
@@ -2495,15 +2559,18 @@
   "Date.Day4": "Khamis",
   "Date.Day5": "Jumaat",
   "Date.Day6": "Sabtu",
+
   "Customers.TabGeneral": "Maklumat Am & Hubungan",
   "Customers.TabReportSettings": "Tetapan Laporan",
   "Customers.CompanyEmail": "E-mel Syarikat",
   "Customers.Countries": "Negara",
+
   "Vendors.TabGeneral": "Maklumat Am & Hubungan",
   "Vendors.TabReportSettings": "Tetapan Laporan",
   "Vendors.DateCreated": "Tarikh Dicipta",
   "Vendors.Categories": "Kategori",
   "Vendors.Telephone": "Telefon",
+
   "PartyContacts.Title": "Hubungan",
   "PartyContacts.SubCustomer": "Orang yang menerima laporan pemeriksaan dan komunikasi lain.",
   "PartyContacts.SubVendor": "Orang yang menerima laporan pemeriksaan, jadual pemeriksaan dan komunikasi lain.",
@@ -2521,6 +2588,7 @@
   "PartyContacts.Primary": "Hubungan utama",
   "PartyContacts.NameRequired": "Setiap hubungan perlu mempunyai nama.",
   "PartyContacts.MainContactIs": "Orang hubungan utama: {0}",
+
   "PartyReport.TabPPI": "Pemeriksaan Pra-pengeluaran (PPI)",
   "PartyReport.TabDPI": "Pemeriksaan Semasa Pengeluaran (DPI)",
   "PartyReport.TabPSI": "Pemeriksaan Pra-penghantaran (PSI)",
@@ -2596,6 +2664,7 @@
   "PartyReport.SubjectRequired": "Subjek e-mel diperlukan dalam Tetapan Laporan.",
   "PartyReport.PreviewEmail": "Pratonton E-mel",
   "PartyReport.SaveTemplate": "Simpan Templat",
+
   "Menu.ProductInspection": "Pemeriksaan Produk",
   "Menu.ContainerLoadingCheck": "Semakan Pemuatan Kontena",
   "Menu.BottomSummary": "Ringkasan",
@@ -2603,6 +2672,7 @@
   "Menu.BottomClc": "CLC",
   "Menu.BottomPerformanceTest": "Ujian prestasi",
   "Menu.ClcReports": "Laporan CLC",
+
   "Clc.PageTitle": "Semakan Pemuatan Kontena - Inticoo",
   "Clc.Title": "Semakan Pemuatan Kontena (CLC)",
   "Clc.ListSub": "Pemeriksaan kontena 7 titik dan pengesahan pemuatan",
@@ -2793,6 +2863,7 @@
   "Clc.JobLockedNote": "Kerja telah dihantar kepada inspektor, permintaan tidak boleh diubah lagi.",
   "Clc.ExecModeNote": "Butiran kerja ditetapkan oleh pengurus (baca sahaja). Lakukan pemeriksaan pada langkah seterusnya.",
   "Clc.Products": "Produk / item dalam kontena",
+
   "Pager.Showing": "Menunjukkan {0}–{1} daripada {2} {3}",
   "Pager.PerPage": "{0} setiap halaman",
   "Pager.Customers": "pelanggan",
@@ -2801,10 +2872,13 @@
   "Pager.Products": "produk",
   "Pager.Accounts": "akaun",
   "Pager.Records": "rekod",
+
   "InspectionScheduleSummary.AllVendors": "Semua vendor",
   "InspectionScheduleSummary.SearchSchedule": "No. Job / No. PO / Model",
   "InspectionScheduleSummary.ViewDetails": "Lihat Butiran",
+
   "Pager.Schedules": "jadual",
+
   "InspectionScheduleSummary.TotalSchedules": "Jumlah: {0} jadual ({1})",
   "InspectionScheduleSummary.RowsPerPage": "Baris setiap halaman",
   "InspectionScheduleSummary.ContainerSize": "Saiz Kontena",
@@ -2819,6 +2893,7 @@
   "InspectionScheduleSummary.P5": "5. Keadaan Kontena",
   "InspectionScheduleSummary.P6": "6. Pemuatan & Pengikatan",
   "InspectionScheduleSummary.P7": "7. Pengedap Akhir",
+
   "Products.ViewTitle": "Maklumat Produk",
   "Products.ViewDetails": "Butiran Produk",
   "Products.ViewVendor": "Maklumat Vendor",
@@ -2834,16 +2909,21 @@
   "Products.ViewLmm": "L (mm)",
   "Products.ViewWmm": "W (mm)",
   "Products.ViewHmm": "H (mm)",
+
   "Customers.ViewTitle": "Maklumat Pelanggan",
+
   "Vendors.ViewTitle": "Maklumat Vendor",
   "Vendors.ViewSection": "Maklumat Syarikat",
+
   "Api.The user limit of your plan has been reached. Deactivate a user or contact Inticoo to upgrade your plan.": "Had pengguna pelan anda telah dicapai. Nyahaktifkan seorang pengguna atau hubungi Inticoo untuk menaik taraf pelan.",
   "Api.The storage limit of your plan has been reached. Delete unused files or contact Inticoo to upgrade your plan.": "Had storan pelan anda telah dicapai. Padam fail yang tidak digunakan atau hubungi Inticoo untuk menaik taraf pelan.",
+
   "Users.PlanLabel": "Pelan",
   "Users.PlanActiveUsers": "Pengguna aktif",
   "Users.PlanStorage": "Storan",
   "Users.PlanLimitReached": "Had pelan anda telah dicapai — pengguna atau fail baharu tidak boleh ditambah. Hubungi Inticoo untuk menaik taraf pelan.",
   "Users.PlanLimitNear": "Anda hampir mencapai had pelan anda.",
+
   "Settings.NoBillingAccount": "Pengebilan akaun ini diurus terus oleh Inticoo. Sila hubungi sokongan Inticoo untuk invois.",
   "Settings.NoSubscription": "Tiada langganan aktif.",
   "Settings.NoInvoices": "Belum ada invois.",
@@ -2859,10 +2939,14 @@
   "Settings.Tax": "Cukai",
   "Settings.Total": "Jumlah",
   "Settings.PaidOn": "Dibayar pada",
+
   "Status.Paid": "Dibayar",
   "Status.Overdue": "Tertunggak",
   "Status.Refunded": "Dikembalikan",
   "Status.PendingPayment": "Menunggu Pembayaran",
   "Status.PendingReview": "Menunggu Semakan",
-  "Status.Paused": "Dijeda"
+  "Status.Paused": "Dijeda",
+
+  "ImportExcelButton.PhotosUploaded": "Foto dimuat naik",
+  "ImportExcelButton.Warnings": "Amaran ({0})"
 }

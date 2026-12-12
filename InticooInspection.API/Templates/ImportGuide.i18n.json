@@ -1,0 +1,607 @@
+{
+ "A job with an Inspector is created as Pending (sent to the inspector); without an Inspector it is saved as Draft. The job number CLC-yyyyMMdd-NNN is generated automatically.": [
+  "Job có Inspector được tạo ở trạng thái Pending (đã giao inspector); không có Inspector thì lưu Draft. Số job CLC-yyyyMMdd-NNN tự sinh.",
+  "填写验货员的任务创建为 Pending（已派给验货员）；未填写则保存为 Draft。任务编号 CLC-yyyyMMdd-NNN 自动生成。",
+  "Kerja dengan Pemeriksa dicipta sebagai Pending (dihantar kepada pemeriksa); tanpa Pemeriksa disimpan sebagai Draft. Nombor kerja CLC-yyyyMMdd-NNN dijana automatik."
+ ],
+ "Additional photo. Insert the picture into this cell (optional).": [
+  "Ảnh phụ. Chèn ảnh vào ô này (không bắt buộc).",
+  "附加图片。将图片插入此单元格（选填）。",
+  "Foto tambahan. Sisipkan gambar ke sel ini (pilihan)."
+ ],
+ "Address line 1.": [
+  "Địa chỉ dòng 1.",
+  "地址第 1 行。",
+  "Alamat baris 1."
+ ],
+ "Address line 2.": [
+  "Địa chỉ dòng 2.",
+  "地址第 2 行。",
+  "Alamat baris 2."
+ ],
+ "Allowed values / example": [
+  "Giá trị cho phép / ví dụ",
+  "允许值 / 示例",
+  "Nilai dibenarkan / contoh"
+ ],
+ "Before inserting photos, turn off Excel's automatic picture compression, otherwise photos shrunk to fit a cell are saved blurred: File > Options > Advanced > Image Size and Quality > tick 'Do not compress images in file'.": [
+  "Trước khi chèn ảnh, tắt chế độ tự nén ảnh của Excel, nếu không ảnh thu nhỏ cho vừa ô sẽ bị lưu mờ: File > Options > Advanced > Image Size and Quality > tích 'Do not compress images in file'.",
+  "插入图片前，请关闭 Excel 的自动压缩图片功能，否则缩小到单元格大小的图片会被保存为模糊图片：文件 > 选项 > 高级 > 图像大小和质量 > 勾选“不压缩文件中的图像”。",
+  "Sebelum menyisip foto, matikan pemampatan gambar automatik Excel, jika tidak foto yang dikecilkan mengikut sel akan disimpan kabur: File > Options > Advanced > Image Size and Quality > tandakan 'Do not compress images in file'."
+ ],
+ "Business registration number.": [
+  "Số đăng ký kinh doanh.",
+  "营业执照号。",
+  "No. pendaftaran perniagaan."
+ ],
+ "Business type; several values separated by commas.": [
+  "Loại hình kinh doanh; nhiều giá trị cách nhau bằng dấu phẩy.",
+  "业务类型；多个值用逗号分隔。",
+  "Jenis perniagaan; beberapa nilai dipisah dengan koma."
+ ],
+ "Cargo description.": [
+  "Mô tả hàng hóa.",
+  "货物描述。",
+  "Keterangan kargo."
+ ],
+ "Carton name, e.g. Carton A.": [
+  "Tên carton, vd. Carton A.",
+  "纸箱名称，如 Carton A。",
+  "Nama karton, cth. Carton A."
+ ],
+ "Category (free text, use the same values as in the app).": [
+  "Danh mục (nhập chữ, dùng đúng giá trị như trên app).",
+  "类别（自由填写，请使用与应用中相同的值）。",
+  "Kategori (teks bebas, guna nilai yang sama seperti dalam aplikasi)."
+ ],
+ "City.": [
+  "Thành phố.",
+  "城市。",
+  "Bandar."
+ ],
+ "Color.": [
+  "Màu sắc.",
+  "颜色。",
+  "Warna."
+ ],
+ "Column": [
+  "Cột",
+  "列",
+  "Lajur"
+ ],
+ "Columns with a dropdown list the current customers / suppliers / inspectors of your company at download time.": [
+  "Các cột có dropdown liệt kê khách hàng / nhà cung cấp / inspector hiện có của công ty tại thời điểm tải file.",
+  "带下拉框的列列出下载时贵公司现有的客户 / 供应商 / 验货员。",
+  "Lajur dengan senarai juntai bawah memaparkan pelanggan / pembekal / pemeriksa semasa syarikat anda ketika muat turun."
+ ],
+ "Company name. Must not exist yet. The customer code CP000001... is generated automatically.": [
+  "Tên công ty. Không được trùng tên đã có. Mã khách CP000001... tự sinh.",
+  "公司名称。不得与已有名称重复。客户编号 CP000001…… 自动生成。",
+  "Nama syarikat. Tidak boleh sudah wujud. Kod pelanggan CP000001... dijana automatik."
+ ],
+ "Contact email.": [
+  "Email người liên hệ.",
+  "联系人邮箱。",
+  "E-mel hubungan."
+ ],
+ "Contact mobile.": [
+  "Di động người liên hệ.",
+  "联系人手机。",
+  "Telefon bimbit hubungan."
+ ],
+ "Contact name.": [
+  "Người liên hệ.",
+  "联系人。",
+  "Nama hubungan."
+ ],
+ "Contact title.": [
+  "Chức vụ người liên hệ.",
+  "联系人职位。",
+  "Jawatan hubungan."
+ ],
+ "Container number.": [
+  "Số container.",
+  "集装箱号。",
+  "Nombor kontena."
+ ],
+ "Container type.": [
+  "Loại container.",
+  "集装箱类型。",
+  "Jenis kontena."
+ ],
+ "Country.": [
+  "Quốc gia.",
+  "国家。",
+  "Negara."
+ ],
+ "Customer code (e.g. CP000001), company name or short name. Must already exist in Customers.": [
+  "Mã khách hàng (vd. CP000001), tên công ty hoặc tên viết tắt. Phải có sẵn trong danh mục Khách hàng.",
+  "客户编号（如 CP000001）、公司名称或简称。必须已存在于客户列表中。",
+  "Kod pelanggan (cth. CP000001), nama syarikat atau nama ringkas. Mesti sudah wujud dalam Pelanggan."
+ ],
+ "Customer code, only for Role = Customer.": [
+  "Mã khách hàng, chỉ dùng khi Role = Customer.",
+  "客户编号，仅当 Role = Customer 时使用。",
+  "Kod pelanggan, hanya untuk Role = Customer."
+ ],
+ "Customer item number.": [
+  "Mã hàng của khách.",
+  "客户货号。",
+  "Nombor item pelanggan."
+ ],
+ "Customers this user may see, codes separated by ; (empty = all).": [
+  "Các khách hàng người dùng được xem, mã cách nhau bằng ; (để trống = tất cả).",
+  "该用户可查看的客户，编号用 ; 分隔（留空 = 全部）。",
+  "Pelanggan yang boleh dilihat pengguna ini, kod dipisah dengan ; (kosong = semua)."
+ ],
+ "Date of birth (yyyy-MM-dd).": [
+  "Ngày sinh (yyyy-MM-dd).",
+  "出生日期（yyyy-MM-dd）。",
+  "Tarikh lahir (yyyy-MM-dd)."
+ ],
+ "Dates: yyyy-MM-dd (e.g. 2026-12-31) or an Excel date cell. Times: HH:mm (e.g. 08:30).": [
+  "Ngày: yyyy-MM-dd (vd. 2026-12-31) hoặc ô kiểu ngày của Excel. Giờ: HH:mm (vd. 08:30).",
+  "日期：yyyy-MM-dd（如 2026-12-31）或 Excel 日期单元格。时间：HH:mm（如 08:30）。",
+  "Tarikh: yyyy-MM-dd (cth. 2026-12-31) atau sel tarikh Excel. Masa: HH:mm (cth. 08:30)."
+ ],
+ "Delete the yellow example rows before importing, otherwise they are imported as real data.": [
+  "Xóa các dòng ví dụ màu vàng trước khi import, nếu không chúng sẽ được nhập như dữ liệu thật.",
+  "导入前请删除黄色示例行，否则会作为真实数据导入。",
+  "Padam baris contoh kuning sebelum import, jika tidak ia diimport sebagai data sebenar."
+ ],
+ "Department.": [
+  "Phòng ban.",
+  "部门。",
+  "Jabatan."
+ ],
+ "Description.": [
+  "Mô tả.",
+  "描述。",
+  "Keterangan."
+ ],
+ "Description. Empty = product name found by ProductCode.": [
+  "Mô tả. Để trống = lấy tên sản phẩm theo ProductCode.",
+  "描述。留空 = 按 ProductCode 查找的产品名称。",
+  "Keterangan. Kosong = nama produk mengikut ProductCode."
+ ],
+ "Destination.": [
+  "Nơi đến.",
+  "目的地。",
+  "Destinasi."
+ ],
+ "Do not rename or delete the header row. Columns can be left empty or moved.": [
+  "Không đổi tên hoặc xóa dòng tiêu đề. Có thể để trống hoặc đổi vị trí cột.",
+  "请勿修改或删除表头行。列可以留空或调整顺序。",
+  "Jangan tukar nama atau padam baris tajuk. Lajur boleh dibiarkan kosong atau dialih."
+ ],
+ "Email.": [
+  "Email.",
+  "邮箱。",
+  "E-mel."
+ ],
+ "Establish date (yyyy-MM-dd).": [
+  "Ngày tạo (yyyy-MM-dd).",
+  "建立日期（yyyy-MM-dd）。",
+  "Tarikh ditubuhkan (yyyy-MM-dd)."
+ ],
+ "Excel 365 'Place in Cell' pictures cannot be read: right-click the picture > Place over Cells. The top-left corner of the picture must be inside the product row.": [
+  "Ảnh kiểu 'Place in Cell' của Excel 365 không đọc được: chuột phải ảnh > Place over Cells. Góc trên-trái của ảnh phải nằm trong dòng sản phẩm.",
+  "无法读取 Excel 365 的“放置在单元格中”图片：右键图片 > 放置在单元格上方。图片左上角必须位于该产品行内。",
+  "Gambar 'Place in Cell' Excel 365 tidak dapat dibaca: klik kanan gambar > Place over Cells. Sudut kiri atas gambar mesti berada dalam baris produk."
+ ],
+ "Explanation": [
+  "Giải thích",
+  "说明",
+  "Penerangan"
+ ],
+ "Factory evaluation notes.": [
+  "Ghi chú đánh giá nhà máy.",
+  "工厂评估备注。",
+  "Nota penilaian kilang."
+ ],
+ "Full name.": [
+  "Họ tên.",
+  "全名。",
+  "Nama penuh."
+ ],
+ "Gender.": [
+  "Giới tính.",
+  "性别。",
+  "Jantina."
+ ],
+ "Header is on row 3. Rows 1-2 are titles and can be left as they are.": [
+  "Tiêu đề cột ở dòng 3. Dòng 1-2 là tiêu đề chung, để nguyên.",
+  "表头位于第 3 行。第 1-2 行为标题，保持不变即可。",
+  "Tajuk lajur pada baris 3. Baris 1-2 ialah tajuk, biarkan seperti asal."
+ ],
+ "Height in mm (number).": [
+  "Chiều cao, mm (số).",
+  "高度，毫米（数字）。",
+  "Tinggi dalam mm (nombor)."
+ ],
+ "ID document number.": [
+  "Số giấy tờ.",
+  "证件号码。",
+  "Nombor pengenalan."
+ ],
+ "ID document type.": [
+  "Loại giấy tờ.",
+  "证件类型。",
+  "Jenis pengenalan."
+ ],
+ "INSPECTOR IMPORT TEMPLATE": [
+  "MẪU NHẬP KIỂM HÀNG VIÊN",
+  "验货员导入模板",
+  "TEMPLAT IMPORT PEMERIKSA"
+ ],
+ "Important notes": [
+  "Lưu ý quan trọng",
+  "重要注意事项",
+  "Nota penting"
+ ],
+ "Initial password, at least 6 characters.": [
+  "Mật khẩu ban đầu, tối thiểu 6 ký tự.",
+  "初始密码，至少 6 个字符。",
+  "Kata laluan awal, sekurang-kurangnya 6 aksara."
+ ],
+ "Insert the product photos into this cell (Place over Cells). The cell text is ignored.": [
+  "Chèn ảnh sản phẩm vào ô này (Place over Cells). Chữ trong ô không được dùng.",
+  "将产品图片插入此单元格（放置在单元格上方）。单元格文字会被忽略。",
+  "Sisipkan foto produk ke sel ini (Place over Cells). Teks dalam sel diabaikan."
+ ],
+ "Inspection date (yyyy-MM-dd). Empty = planned loading date.": [
+  "Ngày kiểm (yyyy-MM-dd). Để trống = ngày đóng hàng dự kiến.",
+  "验货日期（yyyy-MM-dd）。留空 = 计划装柜日期。",
+  "Tarikh pemeriksaan (yyyy-MM-dd). Kosong = tarikh muatan dirancang."
+ ],
+ "Inspection end time (HH:mm).": [
+  "Giờ kết thúc kiểm (HH:mm).",
+  "验货结束时间（HH:mm）。",
+  "Masa tamat pemeriksaan (HH:mm)."
+ ],
+ "Inspection start time (HH:mm).": [
+  "Giờ bắt đầu kiểm (HH:mm).",
+  "验货开始时间（HH:mm）。",
+  "Masa mula pemeriksaan (HH:mm)."
+ ],
+ "Inspector code (IP10001), login name or email. Empty = Draft job.": [
+  "Mã inspector (IP10001), tên đăng nhập hoặc email. Để trống = job nháp (Draft).",
+  "验货员编号（IP10001）、登录名或邮箱。留空 = 草稿任务（Draft）。",
+  "ID pemeriksa (IP10001), nama log masuk atau e-mel. Kosong = kerja Draft."
+ ],
+ "Inspector code, e.g. IP10001. Must not exist yet.": [
+  "Mã inspector, vd. IP10001. Không được trùng.",
+  "验货员编号，如 IP10001。不得重复。",
+  "ID pemeriksa, cth. IP10001. Tidak boleh sudah wujud."
+ ],
+ "Languages, separated by commas.": [
+  "Ngôn ngữ sử dụng, cách nhau bằng dấu phẩy.",
+  "掌握语言，用逗号分隔。",
+  "Bahasa, dipisah dengan koma."
+ ],
+ "Length in mm (number).": [
+  "Chiều dài, mm (số).",
+  "长度，毫米（数字）。",
+  "Panjang dalam mm (nombor)."
+ ],
+ "Loading address. Empty = factory address.": [
+  "Địa chỉ xếp hàng. Để trống = địa chỉ nhà máy.",
+  "装柜地址。留空 = 工厂地址。",
+  "Alamat muatan. Kosong = alamat kilang."
+ ],
+ "Loading location.": [
+  "Nơi xếp hàng.",
+  "装柜地点。",
+  "Lokasi muatan."
+ ],
+ "Loading method.": [
+  "Phương thức xếp hàng.",
+  "装柜方式。",
+  "Kaedah muatan."
+ ],
+ "Login name. Empty = Email.": [
+  "Tên đăng nhập. Để trống = Email.",
+  "登录名。留空 = 邮箱。",
+  "Nama log masuk. Kosong = E-mel."
+ ],
+ "Main phone.": [
+  "Điện thoại chính.",
+  "主电话。",
+  "Telefon utama."
+ ],
+ "Main photo (used in inspection reports). Insert the picture into this cell.": [
+  "Ảnh chính (dùng trong báo cáo kiểm hàng). Chèn ảnh vào ô này.",
+  "主图（用于验货报告）。将图片插入此单元格。",
+  "Foto utama (digunakan dalam laporan pemeriksaan). Sisipkan gambar ke sel ini."
+ ],
+ "Many products with photos: resize photos to about 1000 px on the long side before inserting, and split into several files (e.g. 50 products per file) so each file stays under 100 MB.": [
+  "Nhiều sản phẩm có ảnh: thu nhỏ ảnh còn khoảng 1000 px cạnh dài trước khi chèn, và chia thành nhiều file (vd. 50 sản phẩm / file) để mỗi file dưới 100 MB.",
+  "产品和图片较多时：插入前将图片长边缩小到约 1000 像素，并拆分为多个文件（如每个文件 50 个产品），使每个文件小于 100 MB。",
+  "Banyak produk berfoto: kecilkan foto kepada kira-kira 1000 px pada sisi panjang sebelum menyisip, dan bahagikan kepada beberapa fail (cth. 50 produk setiap fail) supaya setiap fail kurang daripada 100 MB."
+ ],
+ "Mobile.": [
+  "Di động.",
+  "手机。",
+  "Telefon bimbit."
+ ],
+ "Nationality.": [
+  "Quốc tịch.",
+  "国籍。",
+  "Kewarganegaraan."
+ ],
+ "Notes.": [
+  "Ghi chú.",
+  "备注。",
+  "Catatan."
+ ],
+ "Number of cartons per product (number).": [
+  "Số carton của 1 sản phẩm (số).",
+  "每件产品的箱数（数字）。",
+  "Bilangan karton bagi setiap produk (nombor)."
+ ],
+ "Office phone.": [
+  "Điện thoại văn phòng.",
+  "办公电话。",
+  "Telefon pejabat."
+ ],
+ "Only the job request is imported. The 7-point check, seal, loading result and signatures are done by the inspector in the app.": [
+  "Chỉ nhập phần yêu cầu job. Kiểm 7 điểm, seal, kết quả xếp hàng và chữ ký do inspector thực hiện trên app.",
+  "仅导入任务申请。7 点检查、封条、装柜结果和签名由验货员在应用中完成。",
+  "Hanya permintaan kerja diimport. Semakan 7 titik, meterai, keputusan muatan dan tandatangan dilakukan oleh pemeriksa dalam aplikasi."
+ ],
+ "PO number.": [
+  "Số PO.",
+  "订单号（PO）。",
+  "Nombor PO."
+ ],
+ "Packing, e.g. 2pcs/ctn.": [
+  "Quy cách đóng gói, vd. 2pcs/ctn.",
+  "包装方式，如 2pcs/ctn。",
+  "Pembungkusan, cth. 2pcs/ctn."
+ ],
+ "Pages the user can open, separated by commas.": [
+  "Các trang được mở, cách nhau bằng dấu phẩy.",
+  "可访问的页面，用逗号分隔。",
+  "Halaman yang boleh dibuka, dipisah dengan koma."
+ ],
+ "Phone.": [
+  "Điện thoại.",
+  "电话。",
+  "Telefon."
+ ],
+ "Photo links already on the internet, separated by ; (used together with inserted photos).": [
+  "Link ảnh có sẵn trên mạng, cách nhau bằng ; (dùng cùng ảnh chèn).",
+  "已在网上的图片链接，用 ; 分隔（与插入的图片一起使用）。",
+  "Pautan foto yang sudah ada di internet, dipisah dengan ; (digunakan bersama foto disisip)."
+ ],
+ "Photos are compressed and uploaded to the server during import. Maximum file size: 100 MB. JPG / PNG / WEBP only.": [
+  "Ảnh được nén và tải lên server khi import. Dung lượng file tối đa: 100 MB. Chỉ JPG / PNG / WEBP.",
+  "导入时图片会被压缩并上传到服务器。文件最大 100 MB。仅支持 JPG / PNG / WEBP。",
+  "Foto dimampatkan dan dimuat naik ke pelayan semasa import. Saiz fail maksimum: 100 MB. JPG / PNG / WEBP sahaja."
+ ],
+ "Photos: insert each picture into its own cell in columns Photo1 ... Photo8 of the product row (Insert > Pictures > Place over Cells, then drag it to fit inside the cell). Up to 8 photos per product; Photo1 is the main photo used in inspection reports.": [
+  "Ảnh: chèn mỗi ảnh vào một ô riêng ở các cột Photo1 ... Photo8 của dòng sản phẩm (Insert > Pictures > Place over Cells, rồi kéo cho nằm gọn trong ô). Tối đa 8 ảnh / sản phẩm; Photo1 là ảnh chính dùng trong báo cáo kiểm hàng.",
+  "图片：将每张图片插入产品所在行 Photo1 ... Photo8 列的单独单元格中（插入 > 图片 > 放置在单元格上方，再拖动使其位于单元格内）。每个产品最多 8 张；Photo1 为验货报告使用的主图。",
+  "Foto: sisipkan setiap gambar ke dalam selnya sendiri pada lajur Photo1 ... Photo8 baris produk (Insert > Pictures > Place over Cells, kemudian seret supaya muat dalam sel). Maksimum 8 foto setiap produk; Photo1 ialah foto utama dalam laporan pemeriksaan."
+ ],
+ "Planned end time (HH:mm).": [
+  "Giờ kết thúc dự kiến (HH:mm).",
+  "计划结束时间（HH:mm）。",
+  "Masa tamat dirancang (HH:mm)."
+ ],
+ "Planned loading date (yyyy-MM-dd).": [
+  "Ngày đóng hàng dự kiến (yyyy-MM-dd).",
+  "计划装柜日期（yyyy-MM-dd）。",
+  "Tarikh muatan dirancang (yyyy-MM-dd)."
+ ],
+ "Planned number of cartons (whole number).": [
+  "Số carton kế hoạch (số nguyên).",
+  "计划箱数（整数）。",
+  "Bilangan karton dirancang (nombor bulat)."
+ ],
+ "Planned quantity (whole number).": [
+  "Số lượng kế hoạch (số nguyên).",
+  "计划数量（整数）。",
+  "Kuantiti dirancang (nombor bulat)."
+ ],
+ "Planned start time (HH:mm).": [
+  "Giờ bắt đầu dự kiến (HH:mm).",
+  "计划开始时间（HH:mm）。",
+  "Masa mula dirancang (HH:mm)."
+ ],
+ "Postal / ZIP code.": [
+  "Mã bưu chính.",
+  "邮政编码。",
+  "Poskod."
+ ],
+ "Product code / item number of the line.": [
+  "Mã sản phẩm / mã hàng của dòng.",
+  "该行的产品编号 / 货号。",
+  "Kod produk / nombor item baris."
+ ],
+ "Product code. Leave empty to generate PI000001, PI000002... Must not exist yet.": [
+  "Mã sản phẩm. Để trống sẽ tự sinh PI000001, PI000002... Không được trùng mã đã có.",
+  "产品编号。留空则自动生成 PI000001、PI000002……不得与已有编号重复。",
+  "Kod produk. Biarkan kosong untuk jana PI000001, PI000002... Tidak boleh sudah wujud."
+ ],
+ "Product name.": [
+  "Tên sản phẩm.",
+  "产品名称。",
+  "Nama produk."
+ ],
+ "Product type, e.g. Chair, Table, Shirt.": [
+  "Loại sản phẩm, vd. Chair, Table, Shirt.",
+  "产品类型，如 Chair、Table、Shirt。",
+  "Jenis produk, cth. Chair, Table, Shirt."
+ ],
+ "ProductCode of a product in sheet Data.": [
+  "ProductCode của một sản phẩm trong sheet Data.",
+  "Data 工作表中某个产品的 ProductCode。",
+  "ProductCode bagi produk dalam helaian Data."
+ ],
+ "RED header = Required  |  BLUE header = Optional  |  YELLOW row = Example (delete before import)": [
+  "Tiêu đề ĐỎ = Bắt buộc  |  Tiêu đề XANH = Không bắt buộc  |  Dòng VÀNG = Ví dụ (xóa trước khi nhập)",
+  "红色表头 = 必填  |  蓝色表头 = 选填  |  黄色行 = 示例（导入前请删除）",
+  "Tajuk MERAH = Wajib  |  Tajuk BIRU = Pilihan  |  Baris KUNING = Contoh (padam sebelum import)"
+ ],
+ "Registered = send to Email above; Alternate = send to AlternateReportEmail. Empty = Registered.": [
+  "Registered = gửi về Email ở trên; Alternate = gửi về AlternateReportEmail. Để trống = Registered.",
+  "Registered = 发送到上面的邮箱；Alternate = 发送到 AlternateReportEmail。留空 = Registered。",
+  "Registered = hantar ke E-mel di atas; Alternate = hantar ke AlternateReportEmail. Kosong = Registered."
+ ],
+ "Remark.": [
+  "Ghi chú.",
+  "备注。",
+  "Catatan."
+ ],
+ "Remarks for the inspector.": [
+  "Ghi chú cho inspector.",
+  "给验货员的备注。",
+  "Catatan untuk pemeriksa."
+ ],
+ "Report email, required when ReportEmailType = Alternate.": [
+  "Email nhận báo cáo, bắt buộc khi ReportEmailType = Alternate.",
+  "报告接收邮箱，ReportEmailType = Alternate 时必填。",
+  "E-mel laporan, wajib jika ReportEmailType = Alternate."
+ ],
+ "Required": [
+  "Bắt buộc",
+  "必填",
+  "Wajib"
+ ],
+ "Rows whose code already exists in the system are rejected with an error; existing data is never overwritten.": [
+  "Dòng có mã đã tồn tại trong hệ thống sẽ bị báo lỗi; dữ liệu cũ không bị ghi đè.",
+  "编号已存在于系统中的行会报错；不会覆盖现有数据。",
+  "Baris dengan kod yang sudah wujud dalam sistem ditolak; data sedia ada tidak ditimpa."
+ ],
+ "Send inspection reports to this customer: TRUE / FALSE. Empty = TRUE.": [
+  "Gửi báo cáo kiểm hàng cho khách này: TRUE / FALSE. Để trống = TRUE.",
+  "向该客户发送验货报告：TRUE / FALSE。留空 = TRUE。",
+  "Hantar laporan pemeriksaan kepada pelanggan ini: TRUE / FALSE. Kosong = TRUE."
+ ],
+ "Sheet": [
+  "Sheet",
+  "工作表",
+  "Helaian"
+ ],
+ "Sheet 'Cartons' (optional): one row per carton, linked to the product by ProductCode. Products without a ProductCode cannot have carton rows.": [
+  "Sheet 'Cartons' (không bắt buộc): mỗi dòng 1 carton, nối với sản phẩm qua ProductCode. Sản phẩm không có ProductCode thì không nhập carton được.",
+  "“Cartons”工作表（选填）：每行一个纸箱，通过 ProductCode 关联产品。没有 ProductCode 的产品无法添加纸箱行。",
+  "Helaian 'Cartons' (pilihan): satu baris setiap karton, dipautkan kepada produk melalui ProductCode. Produk tanpa ProductCode tidak boleh ada baris karton."
+ ],
+ "Sheet 'Jobs': one row per container job. JobRef is any short reference you choose (e.g. J1) to link the rows of sheet 'Products'.": [
+  "Sheet 'Jobs': mỗi dòng 1 job container. JobRef là mã tạm tùy đặt (vd. J1) để nối với các dòng của sheet 'Products'.",
+  "“Jobs”工作表：每行一个集装箱任务。JobRef 为自定义的简短参考号（如 J1），用于关联“Products”工作表中的行。",
+  "Helaian 'Jobs': satu baris setiap kerja kontena. JobRef ialah rujukan ringkas pilihan anda (cth. J1) untuk memautkan baris helaian 'Products'."
+ ],
+ "Sheets 'Example' and 'Example Cartons' show filled rows (with photos) for reference only; they are not imported. Enter your data in sheets 'Data' and 'Cartons' (rows are already sized for photos).": [
+  "Sheet 'Example' và 'Example Cartons' là các dòng mẫu (có ảnh) để tham khảo, KHÔNG được import. Nhập dữ liệu vào sheet 'Data' và 'Cartons' (các dòng đã chỉnh sẵn chiều cao để chèn ảnh).",
+  "“Example”和“Example Cartons”工作表仅为（带图片的）示例行，供参考，不会被导入。请在“Data”和“Cartons”工作表中填写数据（各行已设置好放图片的高度）。",
+  "Helaian 'Example' dan 'Example Cartons' menunjukkan baris contoh (berfoto) sebagai rujukan sahaja; ia tidak diimport. Masukkan data dalam helaian 'Data' dan 'Cartons' (baris sudah dilaraskan untuk foto)."
+ ],
+ "Shipment / booking reference.": [
+  "Mã lô hàng / booking.",
+  "货运 / 订舱参考号。",
+  "Rujukan penghantaran / tempahan."
+ ],
+ "Short name.": [
+  "Tên viết tắt.",
+  "简称。",
+  "Nama ringkas."
+ ],
+ "Size label, e.g. M, Large.": [
+  "Kích cỡ, vd. M, Large.",
+  "尺码，如 M、Large。",
+  "Saiz, cth. M, Large."
+ ],
+ "State / province.": [
+  "Tỉnh / bang.",
+  "州 / 省。",
+  "Negeri / wilayah."
+ ],
+ "Status. Empty = Active.": [
+  "Trạng thái. Để trống = Active.",
+  "状态。留空 = Active。",
+  "Status. Kosong = Active."
+ ],
+ "Supplier / factory code, name or short name. Must already exist in Vendors.": [
+  "Mã, tên hoặc tên viết tắt của nhà cung cấp / nhà máy. Phải có sẵn trong danh mục Nhà cung cấp.",
+  "供应商 / 工厂编号、名称或简称。必须已存在于供应商列表中。",
+  "Kod, nama atau nama ringkas pembekal / kilang. Mesti sudah wujud dalam Pembekal."
+ ],
+ "Supplier / factory name.": [
+  "Tên nhà cung cấp / nhà máy.",
+  "供应商 / 工厂名称。",
+  "Nama pembekal / kilang."
+ ],
+ "Supplier code. Leave empty to generate automatically. Must not exist yet.": [
+  "Mã nhà cung cấp. Để trống sẽ tự sinh. Không được trùng mã đã có.",
+  "供应商编号。留空则自动生成。不得与已有编号重复。",
+  "Kod pembekal. Biarkan kosong untuk dijana automatik. Tidak boleh sudah wujud."
+ ],
+ "Supplier type.": [
+  "Loại nhà cung cấp.",
+  "供应商类型。",
+  "Jenis pembekal."
+ ],
+ "TRUE = active, FALSE = inactive. Empty = TRUE.": [
+  "TRUE = đang dùng, FALSE = ngưng. Để trống = TRUE.",
+  "TRUE = 启用，FALSE = 停用。留空 = TRUE。",
+  "TRUE = aktif, FALSE = tidak aktif. Kosong = TRUE."
+ ],
+ "Tax code.": [
+  "Mã số thuế.",
+  "税号。",
+  "Kod cukai."
+ ],
+ "Title / position.": [
+  "Chức vụ.",
+  "职位。",
+  "Jawatan."
+ ],
+ "Truck number.": [
+  "Số xe.",
+  "车牌号。",
+  "Nombor lori."
+ ],
+ "Unit. Empty = pcs.": [
+  "Đơn vị. Để trống = pcs.",
+  "单位。留空 = pcs。",
+  "Unit. Kosong = pcs."
+ ],
+ "User role.": [
+  "Vai trò người dùng.",
+  "用户角色。",
+  "Peranan pengguna."
+ ],
+ "Website.": [
+  "Website.",
+  "网站。",
+  "Laman web."
+ ],
+ "Weight in kg (number).": [
+  "Trọng lượng, kg (số).",
+  "重量，千克（数字）。",
+  "Berat dalam kg (nombor)."
+ ],
+ "Width in mm (number).": [
+  "Chiều rộng, mm (số).",
+  "宽度，毫米（数字）。",
+  "Lebar dalam mm (nombor)."
+ ],
+ "Year the inspector started inspecting (number).": [
+  "Năm bắt đầu làm kiểm hàng (số).",
+  "开始从事验货的年份（数字）。",
+  "Tahun mula membuat pemeriksaan (nombor)."
+ ],
+ "Yes": [
+  "Có",
+  "是",
+  "Ya"
+ ],
+ "Your own reference for the job (e.g. J1); must be unique in the file.": [
+  "Mã tham chiếu tự đặt cho job (vd. J1); không trùng trong file.",
+  "自定义的任务参考号（如 J1）；文件内不得重复。",
+  "Rujukan anda sendiri untuk kerja (cth. J1); mesti unik dalam fail."
+ ]
+}

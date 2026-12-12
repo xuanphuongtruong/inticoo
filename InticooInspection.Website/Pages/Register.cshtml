@@ -12,9 +12,11 @@
     }
     var steps = new[] { "Company Information", "Select Plan", "Language & Modules", "Administrator Account", "Payment", "Confirmation" };
     // Số điện thoại lưu dạng "+60 123..." → tách mã vùng ra ô chọn riêng khi hiện lại form
-    var dial = Ui.Dial.Values.Distinct().OrderByDescending(d => d.Length).FirstOrDefault(d => I.Phone.StartsWith(d + " "))
-               ?? Ui.Dial.GetValueOrDefault(I.CountryCode, "+60");
-    var phoneLocal = I.Phone.StartsWith(dial + " ") ? I.Phone[(dial.Length + 1)..] : I.Phone;
+    // Ô để trống được model binding gửi lên thành null → form hiện lại khi lỗi validation không được crash
+    var phone = I.Phone ?? "";
+    var dial = Ui.Dial.Values.Distinct().OrderByDescending(d => d.Length).FirstOrDefault(d => phone.StartsWith(d + " "))
+               ?? Ui.Dial.GetValueOrDefault(I.CountryCode ?? "", "+60");
+    var phoneLocal = phone.StartsWith(dial + " ") ? phone[(dial.Length + 1)..] : phone;
     var cls = new Dictionary<string, string> { ["basic"] = "", ["business"] = "biz", ["professional"] = "pro" };
 }
 <!doctype html>
@@ -23,7 +25,7 @@
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>@L["Register & Subscribe"] — Inticoo</title>
 <link rel="icon" href="/img/favicon.png" />
-<link rel="stylesheet" href="/css/site.css?v=5" />
+<link rel="stylesheet" href="/css/site.css?v=6" />
 </head>
 <body class="reg-body">
 <div class="reg-top"><div class="wrap">
@@ -79,7 +81,7 @@
             var codes = string.Join(',', p.Modules.Select(m => m.Module!.Code));
             <label class="plan-opt @cls.GetValueOrDefault(p.Code, pi == Model.Plans.Count - 1 ? "pro" : "")">
               <input type="radio" name="Input.PlanCode" value="@p.Code" checked="@(I.PlanCode == p.Code)" data-name="@p.Name" data-m="@p.MonthlyPrice.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" data-a="@p.AnnualPrice.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" data-mods="@codes" data-pop="@(p.IsPopular ? "1" : "")" />
-              <div class="ph"><span class="ic">@Icons.Svg(Ui.PlanIcon(p.Code))</span><div><h4>@p.Name @if (p.IsPopular) { <span class="tag pop">@L["Most Popular"]</span> }</h4>
+              <div class="ph"><span class="ic">@Ui.PlanImg(p.Code)</span><div><h4>@p.Name @if (p.IsPopular) { <span class="tag pop">@L["Most Popular"]</span> }</h4>
                 <div class="p" data-m="@p.MonthlyPrice.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" data-a="@p.AnnualPrice.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)"><span class="amt">$@p.MonthlyPrice.ToString("N0")</span> <small class="per" data-m="/ @L["month"]" data-y="/ @L["year"]">/ @L["month"]</small></div></div></div>
               <ul class="ticks">
                 @foreach (var m in p.Modules.Select(x => x.Module!).OrderBy(x => x.SortOrder)) { <li>@L[m.Name]</li> }
@@ -108,7 +110,7 @@
         <div class="row3">
           <div class="field"><label class="req">@L["Admin Name"]</label><input type="text" asp-for="Input.AdminName" maxlength="150" placeholder="@L["Full name"]" required /></div>
           <div class="field"><label class="req">@L["Work Email"]</label><input type="email" asp-for="Input.AdminEmail" maxlength="200" placeholder="name@company.com" required /></div>
-          <div class="field"><label class="req">@L["Password"]</label><div class="pw-wrap"><input type="password" id="pw" name="Input.Password" autocomplete="new-password" maxlength="100" placeholder="@L["Create a password"]" required /><button type="button" class="pw-eye" id="pwEye" aria-label="@L["Show password"]">@Icons.Svg("eye", 18)</button></div>
+          <div class="field"><label class="req">@L["Password"]</label><div class="pw-wrap"><input type="password" id="pw" name="Input.Password" autocomplete="new-password" maxlength="100" placeholder="@L["Create a password"]" required data-min="@Model.MinPasswordLength" data-msg="@L["At least 8 characters with upper and lower case letters, a number and a symbol."]" /><button type="button" class="pw-eye" id="pwEye" aria-label="@L["Show password"]">@Icons.Svg("eye", 18)</button></div>
             <div class="hint">@L["At least 8 characters with upper and lower case letters, a number and a symbol."]</div></div>
         </div>
       </div>
@@ -180,7 +182,7 @@
           <div id="ppbox" class="alert info" style="font-size:.8rem">@L["After you click Subscribe, you will be taken to PayPal to pay. No PayPal account is needed — choose “Pay with Debit or Credit Card”. Your card details are entered on PayPal only and never stored by Inticoo."]</div>
         }
         <div id="bankbox" class="alert info" style="font-size:.8rem">@L["An invoice with our bank details will be created after you subscribe. Your account is activated once the transfer is confirmed."]</div>
-        <label class="terms"><input type="checkbox" name="Input.AcceptTerms" value="true" /> <span>@L["I have read and agree to the"] <a href="/terms" target="_blank">@L["Terms of Service"]</a> @L["and"] <a href="/privacy" target="_blank">@L["Privacy Policy"]</a>.</span></label>
+        <label class="terms"><input type="checkbox" name="Input.AcceptTerms" value="true" checked="@I.AcceptTerms" data-msg="@L["You must accept the Terms of Service and Privacy Policy."]" /> <span>@L["I have read and agree to the"] <a href="/terms" target="_blank">@L["Terms of Service"]</a> @L["and"] <a href="/privacy" target="_blank">@L["Privacy Policy"]</a>.</span></label>
         <button class="btn lg block" type="submit" disabled="@Model.Closed">@Icons.Svg("lock", 18) @L["Subscribe & Create Account"]</button>
         <p class="note" id="s-note" data-tpl="@L["By clicking this button, your subscription will start immediately and you will be charged {0} {1}."]" data-m="@L["every month"]" data-a="@L["every year"]"></p>
         <div class="trust">
@@ -194,6 +196,6 @@
   </form>
 </div>
 <script src="/js/site.js?v=3"></script>
-<script src="/js/register.js?v=3"></script>
+<script src="/js/register.js?v=4"></script>
 </body>
 </html>

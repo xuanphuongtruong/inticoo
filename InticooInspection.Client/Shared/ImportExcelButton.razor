@@ -101,7 +101,24 @@
                     <div class="ie-stat-num">@_result.Failed</div>
                     <div class="ie-stat-lbl">@T("Common.Failed")</div>
                 </div>
+                @if (_result.PhotosUploaded != null)
+                {
+                    <div class="ie-stat-card">
+                        <div class="ie-stat-num">@_result.PhotosUploaded</div>
+                        <div class="ie-stat-lbl">@T("ImportExcelButton.PhotosUploaded")</div>
+                    </div>
+                }
             </div>
+
+            @if (_result.Warnings != null && _result.Warnings.Count > 0)
+            {
+                <div class="ie-warn-list">
+                    <div class="ie-err-title">@T("ImportExcelButton.Warnings", _result.Warnings.Count)</div>
+                    <ul>
+                        @foreach (var w in _result.Warnings) { <li>@TA(w)</li> }
+                    </ul>
+                </div>
+            }
 
             @if (_result.Errors != null && _result.Errors.Count > 0)
             {
@@ -147,11 +164,13 @@
     [Parameter] public string?                ButtonLabel { get; set; }   // null → "Import Excel" theo ngôn ngữ
     [Parameter] public string?                TemplateName { get; set; }
     [Parameter] public EventCallback          OnImported  { get; set; }
+    /// <summary>Dung lượng file tối đa (MB). Products = 100 vì file có chèn ảnh; khớp [RequestSizeLimit] của API.</summary>
+    [Parameter] public int                    MaxSizeMb   { get; set; } = 20;
 
     private bool          _uploading;
     private ImportResult? _result;
 
-    private static readonly long MaxBytes = 20 * 1024 * 1024; // 20 MB
+    private long MaxBytes => (long)MaxSizeMb * 1024 * 1024;
 
     private async Task DownloadTemplate()
     {
@@ -207,7 +226,12 @@
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             content.Add(sc, "file", file.Name);
 
-            var res = await Http.PostAsync($"{ApiBase}/import", content);
+            // File lớn (Products có ảnh, tới 100 MB): thời gian tải lên + server nén/lưu ảnh có thể vượt
+            // Timeout mặc định 100s của HttpClient chung → client báo lỗi dù server vẫn import xong.
+            // Dùng HttpClient riêng chờ tới 30 phút, mang theo token của phiên.
+            using var longHttp = new HttpClient { BaseAddress = Http.BaseAddress, Timeout = TimeSpan.FromMinutes(30) };
+            longHttp.DefaultRequestHeaders.Authorization = Http.DefaultRequestHeaders.Authorization;
+            var res = await longHttp.PostAsync($"{ApiBase}/import", content);
             // Cố gắng parse response body, kể cả khi status không phải 2xx
             // (backend có thể trả 400 với { message } khi validation fail toàn file)
             ImportResult? parsed = null;
@@ -257,6 +281,8 @@
         public int                   Created   { get; set; }
         public int                   Failed    { get; set; }
         public List<ImportRowError>? Errors    { get; set; }
+        public int?                  PhotosUploaded { get; set; }   // chỉ import Product trả về
+        public List<string>?         Warnings  { get; set; }
     }
 
     private class ImportRowError
@@ -329,6 +355,8 @@
     .ie-stat-fail-card { background:#fef2f2; border-color:#fecaca; }
     .ie-stat-fail-card .ie-stat-num { color:#dc2626; }
 
+    .ie-warn-list { padding:4px 24px 0; font-size:12px; color:#92400e; }
+    .ie-warn-list ul { margin:0; padding:8px 12px 8px 28px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; max-height:140px; overflow:auto; }
     .ie-err-list { padding:8px 24px 16px; overflow:hidden; display:flex; flex-direction:column; min-height:0; }
     .ie-err-title { font-weight:600; margin:8px 0; color:#374151; font-size:13px; }
     .ie-err-table-wrap {

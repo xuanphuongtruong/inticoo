@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 using ClosedXML.Excel;
+using InticooInspection.API.Helpers;
 using Microsoft.AspNetCore.Hosting;
 namespace InticooInspection.API.Controllers
 {
@@ -520,19 +521,43 @@ namespace InticooInspection.API.Controllers
     
         // ─────────────────────────────────────────────────────────────────
         // GET api/products/template
+        // Đổ danh sách khách hàng / nhà cung cấp hiện có vào sheet Lists → dropdown cho 2 cột bắt buộc
         // ─────────────────────────────────────────────────────────────────
         [HttpGet("template")]
         [Microsoft.AspNetCore.Authorization.AllowAnonymous]
-        public IActionResult DownloadImportTemplate([FromServices] IWebHostEnvironment env, [FromQuery] string? lang)
-            => ImportHelper.ServeTemplate(env, "Products_Import_Template.xlsx", lang);
+        public async Task<IActionResult> DownloadImportTemplate([FromServices] IWebHostEnvironment env,
+            [FromServices] UserAccess access, [FromQuery] string? lang)
+        {
+            var ctx = await access.GetAsync();
+            if (ctx == null) return ImportHelper.ServeTemplate(env, "Products_Import_Template.xlsx", lang);
+
+            var custQ = _db.Customers.Where(c => c.IsActive);
+            if (ctx.CustomerScope != null) custQ = custQ.Where(c => ctx.CustomerScope.Contains(c.CustomerId));
+            var customers = await custQ.OrderBy(c => c.CompanyName).Select(c => c.CompanyName).ToListAsync();
+            var vendors = await _db.Vendors.Where(v => v.Status == VendorStatus.Active)
+                .OrderBy(v => v.Name).Select(v => v.Name).ToListAsync();
+
+            return ImportHelper.ServeTemplate(env, "Products_Import_Template.xlsx", lang, enrich: wb =>
+                ImportTemplateLists.Apply(wb,
+                    new Dictionary<string, List<string>> { ["Customers"] = customers, ["Vendors"] = vendors },
+                    new[] { ("Data", "CustomerName", "Customers"), ("Data", "VendorName", "Vendors") }));
+        }
+
+        const int MaxPhotosPerProduct = 8;
 
         // ─────────────────────────────────────────────────────────────────
         // POST api/products/import
         // ⭐ Resolve CustomerName / VendorName → FK ID theo 3 cách:
         //    1. Code/CustomerId  2. Full name  3. ShortName
+        // ⭐ Ảnh: mỗi ảnh chèn nổi trên 1 ô (Place over Cells) ở cột Photo1..Photo8 của dòng, tối đa 8, sắp trái → phải;
+        //    ảnh đầu (Photo1) = ảnh dùng trong báo cáo. Ảnh nhúng được nén + upload như api/upload/photo.
+        //    (Vẫn nhận cột link PhotoUrls/PhotoUrl của file mẫu cũ.)
+        // ⭐ Sheet Cartons (tuỳ chọn): nối theo ProductCode.
+        // ⭐ ProductCode trống → tự sinh PIxxxxxx; trùng mã đã có / trùng trong file → lỗi dòng.
         // ─────────────────────────────────────────────────────────────────
         [HttpPost("import")]
-        [RequestSizeLimit(20 * 1024 * 1024)]
+        [RequestSizeLimit(100 * 1024 * 1024)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 100 * 1024 * 1024)]
         public async Task<IActionResult> Import(IFormFile file)
         {
             if (await HttpContext.RequestServices.GetRequiredService<UserAccess>().RequireAsync((ModuleKeys.Directory, PermAction.Create)) is { } denied) return denied;
@@ -541,136 +566,276 @@ namespace InticooInspection.API.Controllers
 
             var rows = new List<ProductImportRow>();
             var errors = new List<ImportRowError>();
+            var warnings = new List<string>();
+            var cartonsByCode = new Dictionary<string, List<ProductCartonDto>>(StringComparer.OrdinalIgnoreCase);
 
-            try
+            // Giữ workbook mở tới cuối vì ảnh nhúng đọc từ stream của workbook
+            using var stream = file.OpenReadStream();
+            XLWorkbook workbook;
+            try { workbook = new XLWorkbook(stream); }
+            catch (Exception ex) { return BadRequest(new { success = false, message = $"Failed to read Excel: {ex.Message}" }); }
+
+            using (workbook)
             {
-                using var stream = file.OpenReadStream();
-                using var workbook = new XLWorkbook(stream);
-                var sheet = workbook.Worksheets.FirstOrDefault(
-                    s => string.Equals(s.Name, "Data", StringComparison.OrdinalIgnoreCase));
-                if (sheet == null)
-                    return BadRequest(new { success = false, message = "Sheet 'Data' not found." });
-
-                var headerMap = ImportHelper.ReadHeaderMap(sheet, headerRow: 1);
-                string[] required = { "CustomerName", "VendorName", "ProductName" };
-                var missing = required.Where(h => !headerMap.ContainsKey(h) && !headerMap.ContainsKey(h + "*")).ToList();
-                if (missing.Count > 0)
-                    return BadRequest(new { success = false, message = $"Missing required columns: {string.Join(", ", missing)}" });
-
-                int lastRow = sheet.LastRowUsed()?.RowNumber() ?? 0;
-                for (int r = 2; r <= lastRow; r++)
-                {
-                    var row = ReadProductRow(sheet, r, headerMap);
-                    if (row.IsEmpty()) continue;
-                    row.RowNumber = r;
-                    rows.Add(row);
-                }
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(new { success = false, message = $"Failed to read Excel: {ex.Message}" });
-            }
-
-            if (rows.Count == 0)
-                return BadRequest(new { success = false, message = "No data rows found." });
-
-            // Pre-load Customer/Vendor để resolve nhanh (tránh N+1)
-            var customers = await _db.Customers
-                .Select(c => new { c.Id, c.CustomerId, c.CompanyName, c.ShortName }).ToListAsync();
-            var vendors = await _db.Vendors
-                .Select(v => new { v.Id, v.Code, v.Name, v.ShortName }).ToListAsync();
-
-            var custByCode  = customers.Where(c => !string.IsNullOrEmpty(c.CustomerId))
-                .GroupBy(c => c.CustomerId, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-            var custByName  = customers.GroupBy(c => c.CompanyName, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-            var custByShort = customers.Where(c => !string.IsNullOrEmpty(c.ShortName))
-                .GroupBy(c => c.ShortName!, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-
-            var vendByCode  = vendors.Where(v => !string.IsNullOrEmpty(v.Code))
-                .GroupBy(v => v.Code, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-            var vendByName  = vendors.GroupBy(v => v.Name, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-            var vendByShort = vendors.Where(v => !string.IsNullOrEmpty(v.ShortName))
-                .GroupBy(v => v.ShortName!, StringComparer.OrdinalIgnoreCase)
-                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
-
-            int created = 0;
-            foreach (var row in rows)
-            {
-                var rowErrs = new List<string>();
-                if (string.IsNullOrWhiteSpace(row.ProductName))  rowErrs.Add("ProductName is required.");
-                if (string.IsNullOrWhiteSpace(row.CustomerName)) rowErrs.Add("CustomerName is required.");
-                if (string.IsNullOrWhiteSpace(row.VendorName))   rowErrs.Add("VendorName is required.");
-
-                int? customerFkId = null;
-                if (!string.IsNullOrWhiteSpace(row.CustomerName))
-                {
-                    var key = row.CustomerName.Trim();
-                    if (custByCode.TryGetValue(key, out var c1))      customerFkId = c1.Id;
-                    else if (custByName.TryGetValue(key, out var c2)) customerFkId = c2.Id;
-                    else if (custByShort.TryGetValue(key, out var c3)) customerFkId = c3.Id;
-                    else rowErrs.Add($"Customer '{key}' not found (tried CustomerId / CompanyName / ShortName).");
-                }
-
-                int? vendorFkId = null;
-                if (!string.IsNullOrWhiteSpace(row.VendorName))
-                {
-                    var key = row.VendorName.Trim();
-                    if (vendByCode.TryGetValue(key, out var v1))      vendorFkId = v1.Id;
-                    else if (vendByName.TryGetValue(key, out var v2)) vendorFkId = v2.Id;
-                    else if (vendByShort.TryGetValue(key, out var v3)) vendorFkId = v3.Id;
-                    else rowErrs.Add($"Vendor '{key}' not found (tried Code / Name / ShortName).");
-                }
-
-                if (rowErrs.Count > 0)
-                {
-                    errors.Add(new ImportRowError { Row = row.RowNumber, Key = row.ProductName, Errors = rowErrs });
-                    continue;
-                }
-
                 try
                 {
-                    var product = new Product
+                    var sheet = ImportHelper.FindSheet(workbook, "Data");
+                    if (sheet == null)
+                        return BadRequest(new { success = false, message = "Sheet 'Data' not found." });
+
+                    var headerMap = ImportHelper.ReadHeaderMap(sheet, headerRow: 1);
+                    string[] required = { "CustomerName", "VendorName", "ProductName" };
+                    var missing = required.Where(h => !headerMap.ContainsKey(h) && !headerMap.ContainsKey(h + "*")).ToList();
+                    if (missing.Count > 0)
+                        return BadRequest(new { success = false, message = $"Missing required columns: {string.Join(", ", missing)}" });
+
+                    var pictures = ImportHelper.ReadPicturesByRow(sheet);
+                    // Mẫu hiện tại: mỗi ảnh nằm trong 1 ô của cột Photo1..Photo8 (mẫu cũ: cột Photos)
+                    var photoCols = new HashSet<int>(Enumerable.Range(1, MaxPhotosPerProduct)
+                        .Select(k => headerMap.TryGetValue($"Photo{k}", out var c) ? c : 0)
+                        .Append(headerMap.TryGetValue("Photos", out var pc) ? pc : 0).Where(c => c > 0));
+                    int lastRow = Math.Max(sheet.LastRowUsed()?.RowNumber() ?? 0, pictures.Keys.DefaultIfEmpty(0).Max());
+                    for (int r = 2; r <= lastRow; r++)
                     {
-                        CustomerId    = customerFkId,
-                        VendorId      = vendorFkId,
-                        Category      = row.Category,
-                        ProductType   = row.ProductType,
-                        ProductName   = row.ProductName!,
-                        ProductCode   = row.ProductCode,
-                        ItemNumber    = row.ItemNumber,
-                        ProductColor  = row.ProductColor,
-                        ProductSize   = row.ProductSize,
-                        SizeL         = row.SizeL,
-                        SizeW         = row.SizeW,
-                        SizeH         = row.SizeH,
-                        Weight        = row.Weight,
-                        PhotoUrl      = row.PhotoUrl,
-                        Remark        = row.Remark,
-                        IsActive      = row.IsActive ?? true,
-                        EstablishDate = row.EstablishDate,
-                        CreatedAt     = DateTime.UtcNow,
-                    };
-                    _db.Products.Add(product);
-                    await _db.SaveChangesAsync();
-                    created++;
+                        var row = ReadProductRow(sheet, r, headerMap);
+                        if (pictures.TryGetValue(r, out var pics))
+                        {
+                            row.Pictures = pics;
+                            if (photoCols.Count > 0 && pics.Any(p => !photoCols.Contains(p.TopLeftCell.Address.ColumnNumber)))
+                                warnings.Add($"Row {r}: a photo is outside columns Photo1-Photo8; it was still imported in left-to-right order.");
+                        }
+                        if (row.IsEmpty())
+                        {
+                            if (row.Pictures.Count > 0)
+                                warnings.Add($"Row {r}: photos found on an empty row were ignored (move the photo into a product row).");
+                            continue;
+                        }
+                        row.RowNumber = r;
+                        rows.Add(row);
+                    }
+
+                    var cartonSheet = ImportHelper.FindSheet(workbook, "Cartons");
+                    if (cartonSheet != null)
+                    {
+                        var cmap = ImportHelper.ReadHeaderMap(cartonSheet, headerRow: 1);
+                        int cLast = cartonSheet.LastRowUsed()?.RowNumber() ?? 0;
+                        for (int r = 2; r <= cLast; r++)
+                        {
+                            var code = ImportHelper.GetStr(cartonSheet, r, cmap, "ProductCode");
+                            var c = new ProductCartonDto
+                            {
+                                CartonVariant     = ImportHelper.GetStr(cartonSheet, r, cmap, "CartonVariant"),
+                                Description       = ImportHelper.GetStr(cartonSheet, r, cmap, "Description"),
+                                PackagingQuantity = ImportHelper.GetStr(cartonSheet, r, cmap, "PackagingQuantity"),
+                                SizeL  = ImportHelper.GetDecimal(cartonSheet, r, cmap, "SizeL"),
+                                SizeW  = ImportHelper.GetDecimal(cartonSheet, r, cmap, "SizeW"),
+                                SizeH  = ImportHelper.GetDecimal(cartonSheet, r, cmap, "SizeH"),
+                                Weight = ImportHelper.GetDecimal(cartonSheet, r, cmap, "Weight"),
+                            };
+                            bool blank = c.CartonVariant == null && c.Description == null && c.PackagingQuantity == null
+                                      && c.SizeL == null && c.SizeW == null && c.SizeH == null && c.Weight == null;
+                            if (code == null) { if (!blank) warnings.Add($"Cartons row {r}: ProductCode is empty, row ignored."); continue; }
+                            if (blank) continue;
+                            if (!cartonsByCode.TryGetValue(code, out var list)) cartonsByCode[code] = list = new();
+                            list.Add(c);
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
-                    errors.Add(new ImportRowError { Row = row.RowNumber, Key = row.ProductName,
-                        Errors = new List<string> { ex.InnerException?.Message ?? ex.Message } });
+                    return BadRequest(new { success = false, message = $"Failed to read Excel: {ex.Message}" });
                 }
-            }
 
-            return Ok(new { success = errors.Count == 0, totalRows = rows.Count, created, failed = errors.Count, errors });
+                if (rows.Count == 0)
+                    return BadRequest(new { success = false, message = "No data rows found." });
+
+                // Pre-load Customer/Vendor để resolve nhanh (tránh N+1)
+                var customers = await _db.Customers
+                    .Select(c => new { c.Id, c.CustomerId, c.CompanyName, c.ShortName }).ToListAsync();
+                var vendors = await _db.Vendors
+                    .Select(v => new { v.Id, v.Code, v.Name, v.ShortName }).ToListAsync();
+
+                var custByCode  = customers.Where(c => !string.IsNullOrEmpty(c.CustomerId))
+                    .GroupBy(c => c.CustomerId, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+                var custByName  = customers.GroupBy(c => c.CompanyName, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+                var custByShort = customers.Where(c => !string.IsNullOrEmpty(c.ShortName))
+                    .GroupBy(c => c.ShortName!, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+                var vendByCode  = vendors.Where(v => !string.IsNullOrEmpty(v.Code))
+                    .GroupBy(v => v.Code, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+                var vendByName  = vendors.GroupBy(v => v.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+                var vendByShort = vendors.Where(v => !string.IsNullOrEmpty(v.ShortName))
+                    .GroupBy(v => v.ShortName!, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+                // Mã sản phẩm đã có + số tự sinh PIxxxxxx tiếp theo (cùng quy tắc api/products/nextcode)
+                var existingCodes = new HashSet<string>(
+                    await _db.Products.Where(p => p.ProductCode != null).Select(p => p.ProductCode!).ToListAsync(),
+                    StringComparer.OrdinalIgnoreCase);
+                int nextPi = existingCodes.Where(c => c.StartsWith("PI", StringComparison.OrdinalIgnoreCase))
+                    .Select(c => int.TryParse(c[2..], out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1;
+                var seenCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                int created = 0, photosUploaded = 0;
+                var usedCartonCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var row in rows)
+                {
+                    var rowErrs = new List<string>();
+                    if (string.IsNullOrWhiteSpace(row.ProductName))  rowErrs.Add("ProductName is required.");
+                    if (string.IsNullOrWhiteSpace(row.CustomerName)) rowErrs.Add("CustomerName is required.");
+                    if (string.IsNullOrWhiteSpace(row.VendorName))   rowErrs.Add("VendorName is required.");
+
+                    int? customerFkId = null;
+                    if (!string.IsNullOrWhiteSpace(row.CustomerName))
+                    {
+                        var key = row.CustomerName.Trim();
+                        if (custByCode.TryGetValue(key, out var c1))      customerFkId = c1.Id;
+                        else if (custByName.TryGetValue(key, out var c2)) customerFkId = c2.Id;
+                        else if (custByShort.TryGetValue(key, out var c3)) customerFkId = c3.Id;
+                        else rowErrs.Add($"Customer '{key}' not found (tried CustomerId / CompanyName / ShortName).");
+                    }
+
+                    int? vendorFkId = null;
+                    if (!string.IsNullOrWhiteSpace(row.VendorName))
+                    {
+                        var key = row.VendorName.Trim();
+                        if (vendByCode.TryGetValue(key, out var v1))      vendorFkId = v1.Id;
+                        else if (vendByName.TryGetValue(key, out var v2)) vendorFkId = v2.Id;
+                        else if (vendByShort.TryGetValue(key, out var v3)) vendorFkId = v3.Id;
+                        else rowErrs.Add($"Vendor '{key}' not found (tried Code / Name / ShortName).");
+                    }
+
+                    var code = row.ProductCode?.Trim();
+                    if (!string.IsNullOrEmpty(code))
+                    {
+                        if (existingCodes.Contains(code)) rowErrs.Add($"ProductCode '{code}' already exists in system.");
+                        else if (!seenCodes.Add(code))    rowErrs.Add($"Duplicate ProductCode '{code}' in file.");
+                    }
+
+                    var links = row.PhotoUrls.Where(u => Uri.TryCreate(u, UriKind.Absolute, out var uri)
+                                                         && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)).ToList();
+                    foreach (var bad in row.PhotoUrls.Except(links)) rowErrs.Add($"Photo link '{bad}' is not a valid http(s) URL.");
+                    if (row.Pictures.Count + links.Count > MaxPhotosPerProduct)
+                        rowErrs.Add($"Too many photos ({row.Pictures.Count + links.Count}); maximum is {MaxPhotosPerProduct} per product.");
+
+                    if (rowErrs.Count > 0)
+                    {
+                        errors.Add(new ImportRowError { Row = row.RowNumber, Key = row.ProductName, Errors = rowErrs });
+                        continue;
+                    }
+
+                    if (string.IsNullOrEmpty(code))
+                    {
+                        do code = $"PI{nextPi++:D6}"; while (existingCodes.Contains(code) || seenCodes.Contains(code));
+                        seenCodes.Add(code);
+                    }
+
+                    // Upload ảnh nhúng chỉ khi dòng hợp lệ (tránh rác trên server)
+                    var photoUrls = new List<string>();
+                    var uploadedNames = new List<string>();
+                    var photoErrs = new List<string>();
+                    int picNo = 0;
+                    foreach (var pic in row.Pictures)
+                    {
+                        picNo++;
+                        try
+                        {
+                            pic.ImageStream.Position = 0;
+                            var (compressed, ext) = await ImageCompressor.CompressAsync(pic.ImageStream);
+                            await using (compressed)
+                            {
+                                var name = $"{SafeName(code)}_{picNo}_{Guid.NewGuid():N}{ext}";
+                                var url = await _blobService.UploadAsync("photos", name, compressed, "image/jpeg");
+                                uploadedNames.Add(name);
+                                photoUrls.Add(url);
+                            }
+                        }
+                        catch (SixLabors.ImageSharp.ImageFormatException)
+                        {
+                            photoErrs.Add($"Photo #{picNo} is not a JPG / PNG / WEBP image.");
+                        }
+                        catch (Exception ex) when (ex is not OperationCanceledException)
+                        {
+                            photoErrs.Add($"Photo #{picNo} upload failed: {ex.InnerException?.Message ?? ex.Message}");
+                        }
+                    }
+                    if (photoErrs.Count > 0)
+                    {
+                        // Dòng lỗi ảnh → không tạo sản phẩm, xoá các ảnh của dòng đã lỡ upload
+                        foreach (var n in uploadedNames) await _blobService.DeleteAsync("photos", n);
+                        errors.Add(new ImportRowError { Row = row.RowNumber, Key = row.ProductName, Errors = photoErrs });
+                        continue;
+                    }
+                    photoUrls.AddRange(links);
+
+                    try
+                    {
+                        cartonsByCode.TryGetValue(code, out var cartonRows);
+                        if (cartonRows != null) usedCartonCodes.Add(code);
+                        var product = new Product
+                        {
+                            CustomerId    = customerFkId,
+                            VendorId      = vendorFkId,
+                            Category      = row.Category,
+                            ProductType   = row.ProductType,
+                            ProductName   = row.ProductName!,
+                            ProductCode   = code,
+                            ItemNumber    = row.ItemNumber,
+                            ProductColor  = row.ProductColor,
+                            ProductSize   = row.ProductSize,
+                            SizeL         = row.SizeL,
+                            SizeW         = row.SizeW,
+                            SizeH         = row.SizeH,
+                            Weight        = row.Weight,
+                            CartonQuantity = row.CartonQuantity,
+                            PhotoUrl      = photoUrls.FirstOrDefault(),
+                            PhotoUrlsJson = SerializePhotoUrls(photoUrls),
+                            Remark        = row.Remark,
+                            IsActive      = row.IsActive ?? true,
+                            EstablishDate = row.EstablishDate,
+                            CreatedAt     = DateTime.UtcNow,
+                            Cartons       = BuildCartons(cartonRows),
+                        };
+                        _db.Products.Add(product);
+                        await _db.SaveChangesAsync();
+                        existingCodes.Add(code);
+                        created++;
+                        photosUploaded += row.Pictures.Count;
+                    }
+                    catch (Exception ex)
+                    {
+                        _db.ChangeTracker.Clear();
+                        foreach (var n in uploadedNames) await _blobService.DeleteAsync("photos", n);
+                        errors.Add(new ImportRowError { Row = row.RowNumber, Key = row.ProductName,
+                            Errors = new List<string> { ex.InnerException?.Message ?? ex.Message } });
+                    }
+                }
+
+                foreach (var orphan in cartonsByCode.Keys.Where(k => !usedCartonCodes.Contains(k)))
+                    if (!rows.Any(r => string.Equals(r.ProductCode?.Trim(), orphan, StringComparison.OrdinalIgnoreCase)))
+                        warnings.Add($"Cartons: ProductCode '{orphan}' is not in sheet Data, its carton rows were ignored.");
+
+                return Ok(new { success = errors.Count == 0, totalRows = rows.Count, created, failed = errors.Count,
+                                photosUploaded, warnings, errors });
+            }
         }
 
+        static string SafeName(string s)
+        {
+            var clean = new string(s.Select(ch => char.IsLetterOrDigit(ch) || ch == '-' || ch == '_' ? ch : '_').ToArray());
+            return clean.Length > 40 ? clean[..40] : clean;
+        }
+
+        static readonly char[] PhotoUrlSeparators = { ';', (char)10, (char)13 };
+
         private static ProductImportRow ReadProductRow(IXLWorksheet sheet, int rowNum, Dictionary<string, int> map)
-            => new ProductImportRow
+        {
+            var row = new ProductImportRow
             {
                 CustomerName  = ImportHelper.GetStr(sheet, rowNum, map, "CustomerName"),
                 VendorName    = ImportHelper.GetStr(sheet, rowNum, map, "VendorName"),
@@ -685,11 +850,18 @@ namespace InticooInspection.API.Controllers
                 SizeW         = ImportHelper.GetDecimal(sheet, rowNum, map, "SizeW"),
                 SizeH         = ImportHelper.GetDecimal(sheet, rowNum, map, "SizeH"),
                 Weight        = ImportHelper.GetDecimal(sheet, rowNum, map, "Weight"),
-                PhotoUrl      = ImportHelper.GetStr(sheet, rowNum, map, "PhotoUrl"),
+                CartonQuantity = ImportHelper.GetInt(sheet, rowNum, map, "CartonQuantity"),
                 Remark        = ImportHelper.GetStr(sheet, rowNum, map, "Remark"),
                 IsActive      = ImportHelper.GetBool(sheet, rowNum, map, "IsActive"),
                 EstablishDate = ImportHelper.GetDate(sheet, rowNum, map, "EstablishDate"),
             };
+            // Cột mới PhotoUrls (nhiều link) + cột cũ PhotoUrl (1 link) của file mẫu trước.
+            // Link ảnh chỉ tách theo ; và xuống dòng (URL có thể chứa dấu phẩy)
+            row.PhotoUrls = ImportHelper.GetList(sheet, rowNum, map, "PhotoUrls", PhotoUrlSeparators)
+                .Concat(ImportHelper.GetList(sheet, rowNum, map, "PhotoUrl", PhotoUrlSeparators))
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            return row;
+        }
 
         }
 
@@ -797,7 +969,9 @@ namespace InticooInspection.API.Controllers
         public decimal?  SizeW         { get; set; }
         public decimal?  SizeH         { get; set; }
         public decimal?  Weight        { get; set; }
-        public string?   PhotoUrl      { get; set; }
+        public int?      CartonQuantity { get; set; }
+        public List<string> PhotoUrls { get; set; } = new();
+        public List<ClosedXML.Excel.Drawings.IXLPicture> Pictures { get; set; } = new();
         public string?   Remark        { get; set; }
         public bool?     IsActive      { get; set; }
         public DateTime? EstablishDate { get; set; }

@@ -134,6 +134,7 @@
   "Common.Next": "Sau →",
   "Common.Prev": "← Trước",
   "Common.Auto": "Tự động",
+
   "Login.PageTitle": "Đăng nhập - Inticoo Inspection",
   "Login.Title": "Đăng nhập",
   "Login.Username": "Tên đăng nhập",
@@ -152,6 +153,7 @@
   "Login.Company": "Công ty",
   "Login.ChooseCompany": "Tài khoản này thuộc nhiều công ty. Vui lòng chọn công ty rồi đăng nhập lại.",
   "Login.Error.CompanyInactive": "Tài khoản công ty của bạn chưa hoạt động hoặc đã bị tạm ngưng. Vui lòng liên hệ bộ phận hỗ trợ Inticoo.",
+
   "Menu.Dashboard": "Tổng quan",
   "Menu.JobRequest": "Yêu cầu công việc",
   "Menu.NewInspection": "Tạo yêu cầu kiểm hàng",
@@ -169,12 +171,16 @@
   "Menu.DefectManagement": "Quản lý lỗi",
   "Menu.PerformanceTest": "Kiểm tra tính năng",
   "Menu.LoginAccount": "Tài khoản đăng nhập",
+
   "Nav.Summary": "Tổng hợp",
   "Nav.Defects": "Lỗi",
+
   "Customers.KpiTotal": "Tổng",
   "Customers.ChipAll": "Tất cả",
+
   "Settings.SavedOk": "Đã lưu thay đổi.",
   "Settings.SaveFailed": "Không lưu được thay đổi. Vui lòng thử lại.",
+
   "Common.Address": "Địa chỉ",
   "Common.Reset": "Đặt lại",
   "Common.DateJoined": "Ngày tham gia",
@@ -185,10 +191,12 @@
   "Common.InspectionTypeDisabledNote": "Một số loại kiểm hàng đã bị tắt trong Cài đặt nên không thể chọn. Vui lòng chọn loại đang bật.",
   "Common.AccountStatus": "Trạng thái tài khoản",
   "Common.AllType": "Tất cả loại",
+
   "Menu.Settings": "Cài đặt",
   "Menu.InspectionDefectSettings": "Cài đặt kiểm hàng & quản lý lỗi",
   "Menu.BillingInvoices": "Thanh toán & hóa đơn",
   "Menu.SystemSettings": "Cài đặt hệ thống",
+
   "Settings.SaveChanges": "Lưu thay đổi",
   "Settings.Enabled": "Đang bật",
   "Settings.Disabled": "Đang tắt",
@@ -342,8 +350,10 @@
   "Settings.NumberFormat": "Định dạng số",
   "Settings.DecimalPlaces": "Số chữ số thập phân mặc định",
   "Settings.LandingPage": "Trang mở đầu",
+
   "PerformanceTestMasterAdmin.MTotal": "Tổng bài test",
   "PerformanceTestMasterAdmin.MCategories": "Danh mục",
+
   "Layout.Menu": "Menu",
   "Layout.ChangePassword": "Đổi mật khẩu",
   "Layout.SignOut": "Đăng xuất",
@@ -352,10 +362,12 @@
   "Layout.CollapseMenu": "Thu gọn menu",
   "Layout.Collapse": "Thu gọn",
   "Layout.Copyright": "© 2026 Inticoo. Bảo lưu mọi quyền.",
+
   "Role.Admin": "Quản trị",
   "Role.Inspector": "Kiểm hàng viên",
   "Role.Customer": "Khách hàng",
   "Role.User": "Người dùng",
+
   "ChangePassword.TipUseAtLeast8Characters": "Gợi ý: dùng ít nhất 8 ký tự, kết hợp chữ, số và ký hiệu.",
   "ChangePassword.UpdatePassword": "Cập nhật mật khẩu",
   "ChangePassword.Updating": "Đang cập nhật...",
@@ -384,6 +396,7 @@
   "ChangePassword.NewPasswordMustBeAtLeast": "Mật khẩu mới phải có ít nhất 6 ký tự.",
   "ChangePassword.PleaseEnterNewPassword": "Vui lòng nhập mật khẩu mới.",
   "ChangePassword.PleaseEnterYourCurrentPassword": "Vui lòng nhập mật khẩu hiện tại.",
+
   "Customers.ThisActionCannotBeUndone": "Thao tác này không thể hoàn tác.",
   "Customers.AreYouSureYouWantTo": "Bạn có chắc muốn xóa",
   "Customers.DeleteCustomer": "Xóa khách hàng",
@@ -448,6 +461,7 @@
   "Customers.SaveChanges": "Lưu thay đổi",
   "Customers.CreateCustomer": "Tạo khách hàng",
   "Customers.EditCustomer": "Sửa khách hàng",
+
   "Dashboard.NoShipmentRecorded": "Chưa có lô hàng nào.",
   "Dashboard.OfTotal": "% trên tổng",
   "Dashboard.QtyShipped": "SL đã giao",
@@ -520,6 +534,7 @@
   "Dashboard.KeyVolumeResources": "Khối lượng & Nguồn lực chính",
   "Dashboard.DefectsCAPA": "Lỗi & CAPA",
   "Dashboard.ContainerLoadingCheckCLC": "Kiểm xếp container (CLC)",
+
   "DefectClosureReport.QualityPeopleReliableResultsSustainableSupply": "Con người chất lượng | Kết quả tin cậy | Chuỗi cung ứng bền vững",
   "DefectClosureReport.ThankYouForPartneringWithInticoo": "Cảm ơn quý khách đã hợp tác cùng Inticoo.",
   "DefectClosureReport.NoRecurrenceWasObservedDuringFollow": "Không phát hiện tái diễn trong lần kiểm tra theo dõi.",
@@ -605,6 +620,7 @@
   "DefectClosureReport.CAPAOPEN": "CAPA ĐANG MỞ",
   "DefectClosureReport.CAPAINPROGRESS": "CAPA ĐANG XỬ LÝ",
   "DefectClosureReport.Loading": "Đang tải…",
+
   "DefectEdit.Next": "Tiếp",
   "DefectEdit.CloseDefect": "✓ Đóng lỗi",
   "DefectEdit.ReopenDefect": "Mở lại lỗi",
@@ -744,6 +760,7 @@
   "DefectEdit.InspectionLabel": "Kiểm hàng:",
   "DefectEdit.ClearSignaturePersonWillNeedTo": "Xóa chữ ký {0}? Người này sẽ phải ký lại.",
   "DefectEdit.DeleteDefectThisPermanentlyDeletesCAPA": "Xóa lỗi {0}? Thao tác này xóa vĩnh viễn hồ sơ CAPA và các chữ ký.",
+
   "DefectInspection.Due": "· Hạn {0}",
   "DefectInspection.QtyPcsStatus": "SL: {0} cái · Trạng thái:",
   "DefectInspection.DefectsAreOpenedAutomaticallyWhenQuantity": "Lỗi được mở tự động khi số lượng đạt ngưỡng, hoặc bạn có thể thêm thủ công.",
@@ -756,6 +773,7 @@
   "DefectInspection.InspectionDefectsInticoo": "Lỗi kiểm hàng - Inticoo",
   "DefectInspection.InProgress": "Đang xử lý",
   "DefectInspection.Loading": "Đang tải…",
+
   "DefectManagement.OpenCAPA": "Mở {0} CAPA",
   "DefectManagement.NewCAPAWillBeOpened": "CAPA mới sẽ được mở:",
   "DefectManagement.Inspections": "lượt kiểm.",
@@ -814,6 +832,7 @@
   "DefectManagement.Show": "Hiển thị",
   "DefectManagement.PerPage": "dòng / trang",
   "DefectManagement.RangeRecords": "{0} – {1} / {2} bản ghi",
+
   "InspectionDetail.NoStepsDefined": "Chưa có bước nào.",
   "InspectionDetail.Steps": "Các bước ({0})",
   "InspectionDetail.Steps2": "{0} / {1} bước",
@@ -827,6 +846,7 @@
   "InspectionDetail.InspectionDetailInticoo": "Chi tiết kiểm hàng - Inticoo",
   "InspectionDetail.UpdatingStep": "Đang cập nhật bước...",
   "InspectionDetail.UpdatingStatus": "Đang cập nhật trạng thái...",
+
   "InspectionEdit.AddRemark": "Thêm ghi chú...",
   "InspectionEdit.RemarkEditable": "Ghi chú (sửa được)",
   "InspectionEdit.PerformanceTestRowDetails": "Thử nghiệm tính năng — Chi tiết dòng {0}",
@@ -927,6 +947,7 @@
   "InspectionEdit.AutoFilledFromProduct": "Tự điền theo sản phẩm",
   "InspectionEdit.AutoFilledWhenSelectingID": "Tự điền khi chọn mã",
   "InspectionEdit.PackagingIdentification": "Đóng gói & Nhận diện",
+
   "InspectionNew.AddRemark": "Thêm ghi chú...",
   "InspectionNew.RemarkEditable": "Ghi chú (sửa được)",
   "InspectionNew.PerformanceTestRowDetails": "Thử nghiệm tính năng — Chi tiết dòng {0}",
@@ -1014,6 +1035,7 @@
   "InspectionNew.AutoFilledFromProduct": "Tự điền theo sản phẩm",
   "InspectionNew.AutoFilledWhenSelectingID": "Tự điền khi chọn mã",
   "InspectionNew.PackagingIdentification": "Đóng gói & Nhận diện",
+
   "InspectionQC.AreYouSureYouWantTo": "Bạn có chắc muốn thoát?",
   "InspectionQC.ExitInspection": "Thoát kiểm hàng",
   "InspectionQC.InspectionReportPreview": "Xem trước báo cáo kiểm hàng",
@@ -1210,6 +1232,14 @@
   "InspectionQC.AddPhoto": "Thêm ảnh",
   "InspectionQC.FinalResultTitle": "Kết quả cuối cùng",
   "InspectionQC.SelectTheInspectionResult": "Chọn kết quả kiểm hàng",
+  "InspectionQC.RemovePhoto": "Bỏ ảnh",
+  "InspectionQC.TapToCircle": "Chạm vào ảnh để khoanh vùng lỗi; kéo vòng tròn để di chuyển.",
+  "InspectionQC.Circle": "Vòng tròn",
+  "InspectionQC.CircleSize": "Kích thước",
+  "InspectionQC.Undo": "Hoàn tác",
+  "InspectionQC.ClearCircles": "Xóa hết",
+  "InspectionQC.Adding": "Đang thêm...",
+
   "InspectionReport.WwwInticooCom": "www.inticoo.com",
   "InspectionReport.ResultsPresentedHereinReflectFindingsAt": "Kết quả trong báo cáo này phản ánh những gì ghi nhận tại thời điểm và địa điểm kiểm hàng. Báo cáo không miễn trừ nghĩa vụ của bên bán hoặc nhà sản xuất, cũng không ảnh hưởng đến quyền khiếu nại của bên mua đối với các lỗi chưa được phát hiện hoặc phát sinh sau đó. Báo cáo không phải là bằng chứng giao hàng, và cần có sự phê duyệt của khách hàng trước khi xuất hàng.",
   "InspectionReport.End": "Kết thúc",
@@ -1349,6 +1379,7 @@
   "InspectionReport.Shape": "Hình dạng",
   "InspectionReport.Material": "Chất liệu",
   "InspectionReport.Hangtag": "Thẻ treo",
+
   "InspectionScheduleSummary.File": "Tệp",
   "InspectionScheduleSummary.ProductReferences": "Tài liệu sản phẩm",
   "InspectionScheduleSummary.NoJobs": "Không có đơn",
@@ -1418,6 +1449,7 @@
   "InspectionScheduleSummary.PPI": "PPI",
   "InspectionScheduleSummary.OverdueInspections": "Kiểm hàng quá hạn",
   "InspectionScheduleSummary.DownloadAll": "Tải tất cả",
+
   "Inspections.ConfirmCancel": "Xác nhận hủy",
   "Inspections.Cancelling": "Đang hủy...",
   "Inspections.Cancelled": "Đã hủy",
@@ -1469,6 +1501,7 @@
   "Inspections.AllVendors": "Tất cả nhà cung cấp",
   "Inspections.ShowingRange": "Hiển thị {0}–{1} / {2} đơn kiểm hàng",
   "Inspections.PerPage": "{0} dòng/trang",
+
   "InspectorProfile.CV": "CV",
   "InspectorProfile.ProfilePhoto": "Ảnh hồ sơ",
   "InspectorProfile.Attachments": "Tệp đính kèm",
@@ -1562,6 +1595,7 @@
   "InspectorProfile.ToolsHardware": "Dụng cụ & Kim khí",
   "InspectorProfile.CV2": "📄 CV",
   "InspectorProfile.Location": "Địa điểm",
+
   "InspectorReview.DefectDetectionRateTotalDefectsFound": "Tỷ lệ phát hiện lỗi = tổng số lỗi phát hiện ÷ tổng số mẫu AQL đã kiểm × 100.",
   "InspectorReview.AnnualOnTimeInspectionAchievement": "Tỷ lệ kiểm hàng đúng hạn trong năm",
   "InspectorReview.TotalDefectDetectionRate": "Tổng tỷ lệ phát hiện lỗi",
@@ -1602,11 +1636,13 @@
   "InspectorReview.LatestInspections": "Lần kiểm gần nhất",
   "InspectorReview.NewThisYear": "Mới trong năm",
   "InspectorReview.VsLastYear": "so với {0}",
+
   "InspectorReviews.ReviewInspectorPerformanceMonthlyYearlyInspectio": "Đánh giá hiệu suất kiểm hàng viên · Chỉ số theo tháng & năm",
   "InspectorReviews.InspectorReviews": "Đánh giá kiểm hàng viên",
   "InspectorReviews.InspectorReviewsInticoo": "Đánh giá kiểm hàng viên - Inticoo",
   "InspectorReviews.Inspectors": "Kiểm hàng viên",
   "InspectorReviews.SearchPlaceholder": "Tìm tên, mã, quốc gia kiểm hàng viên...",
+
   "MailSettings.YourEmailGmailCom": "your-email@gmail.com",
   "MailSettings.RecipientEmail": "Email người nhận",
   "MailSettings.SendTestEmailWithCURRENTSettings": "Gửi email thử với cấu hình HIỆN TẠI để kiểm tra SMTP. Nếu vừa lưu, hãy tải lại trang trước để chắc chắn dùng cấu hình mới.",
@@ -1659,6 +1695,7 @@
   "MailSettings.NextNDays": "{0} ngày tới",
   "MailSettings.ClearDBSettingsAppWillFall": "Xóa cấu hình DB? Ứng dụng sẽ quay về dùng biến môi trường. Bạn có chắc không?",
   "MailSettings.FailedToLoadSettings": "Không tải được cấu hình: ",
+
   "MailTest.FAIL": "❌ LỖI",
   "MailTest.OK": "✅ OK",
   "MailTest.Error": "Lỗi",
@@ -1777,6 +1814,7 @@
   "MailTest.SendReportEmailForInspection": "Gửi email báo cáo cho lượt kiểm {0} (#{1})?{2}",
   "MailTest.SendEmailToCustomer": "Gửi email cho khách hàng {0}?",
   "MailTest.SendEmailToVendor": "Gửi email cho nhà cung cấp {0}?",
+
   "PerformanceTestMasterAdmin.Deleting": "Đang xóa...",
   "PerformanceTestMasterAdmin.ThisActionCannotBeUndone": "Thao tác này không thể hoàn tác.",
   "PerformanceTestMasterAdmin.DeleteRecord": "Xóa bản ghi:",
@@ -1822,6 +1860,7 @@
   "PerformanceTestMasterAdmin.OpenFileFailed2": "Mở tệp thất bại: {0}",
   "PerformanceTestMasterAdmin.CannotOpenFileServerReturned": "Không mở được tệp. Server trả về {0}.",
   "PerformanceTestMasterAdmin.LastUpdated": "Cập nhật lần cuối",
+
   "Products.ThisActionCannotBeUndone": "Thao tác này không thể hoàn tác.",
   "Products.ConfirmDelete": "Xác nhận xóa",
   "Products.ProductPhoto": "Ảnh sản phẩm",
@@ -1888,6 +1927,7 @@
   "Products.DoNotUseInReport": "Không dùng trong báo cáo",
   "Products.OnlySelectedPhotoInReport": "Chỉ ảnh được chọn mới hiển thị trên báo cáo kiểm hàng. Bạn vẫn có thể tải lên tối đa 8 ảnh.",
   "Products.Photo": "Ảnh",
+
   "Users.ThisActionCannotBeUndone": "Thao tác này không thể hoàn tác.",
   "Users.AreYouSureYouWantTo": "Bạn có chắc muốn xóa",
   "Users.DeleteAccount": "Xóa tài khoản",
@@ -1972,6 +2012,7 @@
   "Users.AllCountries": "Tất cả quốc gia",
   "Users.Reset": "Đặt lại",
   "Users.TotalAccounts": "Tổng tài khoản",
+
   "VendorReview.ClosedCAPAsIssuedCAPAs100": "CAPA đã đóng ÷ CAPA đã phát hành × 100",
   "VendorReview.CAPAClosureRate": "Tỷ lệ đóng CAPA (%)",
   "VendorReview.TotalDefectsTotalShipmentQty100": "Tổng số lỗi ÷ Tổng SL giao hàng × 100",
@@ -2035,11 +2076,13 @@
   "VendorReview.VendorQualityMetricsInspectionResults": "Chỉ số chất lượng nhà cung cấp & Kết quả kiểm hàng",
   "VendorReview.ContainerLoadingCheck": "Kiểm xếp container",
   "VendorReview.VendorPerformanceOverview": "Tổng quan hiệu suất nhà cung cấp",
+
   "VendorReviews.PerformanceOverviewVendorQualityMetricsInspectio": "Tổng quan hiệu suất · Chỉ số chất lượng nhà cung cấp & kết quả kiểm hàng",
   "VendorReviews.VendorReviews": "Đánh giá nhà cung cấp",
   "VendorReviews.VendorReviewsInticoo": "Đánh giá nhà cung cấp - Inticoo",
   "VendorReviews.Vendors": "Nhà cung cấp",
   "VendorReviews.SearchPlaceholder": "Tìm tên, mã, quốc gia nhà cung cấp...",
+
   "Vendors.ThisActionCannotBeUndone": "Thao tác này không thể hoàn tác.",
   "Vendors.AreYouSureYouWantTo": "Bạn có chắc muốn xóa",
   "Vendors.DeleteVendor": "Xóa nhà cung cấp",
@@ -2116,12 +2159,15 @@
   "Vendors.DragDropFilesHereOr": "Kéo thả tệp vào đây, hoặc",
   "Vendors.PDFJPGPNGXLSXDOCXMax": "PDF, JPG, PNG, XLSX, DOCX · Tối đa 20 MB / tệp",
   "Vendors.DragDropFactoryEvaluationFilesOr": "Kéo thả tệp đánh giá nhà máy vào đây, hoặc",
+
   "ComboBox.NoMatches": "Không có kết quả phù hợp",
+
   "CartonPackingEditor.PackingQuantity": "Số lượng đóng gói",
   "CartonPackingEditor.EGCarton": "vd. Thùng A",
   "CartonPackingEditor.OuterPacking": "Đóng gói ngoài",
   "CartonPackingEditor.InnerPacking": "Đóng gói trong",
   "CartonPackingEditor.Carton": "Thùng {0} / {1}",
+
   "ImportExcelButton.Errors": "Lỗi",
   "ImportExcelButton.Identifier": "Định danh",
   "ImportExcelButton.Row": "Dòng",
@@ -2139,15 +2185,19 @@
   "ImportExcelButton.FileIsTooLargeMaximumSize": "Tệp quá lớn. Kích thước tối đa là {0}MB.",
   "ImportExcelButton.OnlyXlsxOrXlsmFilesAre": "Chỉ chấp nhận tệp .xlsx hoặc .xlsm.",
   "ImportExcelButton.CannotDownloadTemplatePleaseContactAdministrator": "Không tải được tệp mẫu. Vui lòng liên hệ quản trị viên.",
+
   "PageAccessGuard.YouDonTHavePermissionTo": "Bạn không có quyền xem trang này. Đang chuyển hướng...",
   "PageAccessGuard.AccessDenied": "Không có quyền truy cập",
   "PageAccessGuard.CheckingPermissions": "Đang kiểm tra quyền...",
+
   "PrintReportButton.PrintOrSaveThisReportAs": "In hoặc lưu báo cáo này thành PDF",
   "PrintReportButton.PrintSaveReport": "In / Lưu báo cáo",
+
   "ReviewDirectory.NoFound": "Không tìm thấy {0}.",
   "ReviewDirectory.Total": "Tổng số {0}",
   "ReviewDirectory.Reset": "Đặt lại",
   "ReviewDirectory.AllCountries": "Tất cả quốc gia",
+
   "SignaturePadModal.ByConfirmingYouAgreeThisElectronic": "Khi xác nhận, bạn đồng ý chữ ký điện tử này có giá trị pháp lý đối với báo cáo đóng lỗi. Thời điểm ký sẽ được lưu lại.",
   "SignaturePadModal.SignHere": "Ký tại đây",
   "SignaturePadModal.EGQAManager": "vd. Trưởng phòng QA",
@@ -2160,6 +2210,7 @@
   "SignaturePadModal.ConfirmSignature": "✓ Xác nhận chữ ký",
   "SignaturePadModal.Saving": "Đang lưu…",
   "SignaturePadModal.Signature": "Chữ ký",
+
   "Api.Alternate email is required when 'Use Alternate Email' is selected.": "Cần nhập email thay thế khi chọn 'Dùng email thay thế'.",
   "Api.Cannot close a defect whose actions are Not Effective.": "Không thể đóng lỗi khi hành động chưa hiệu quả.",
   "Api.Cannot delete your own account.": "Không thể xóa tài khoản của chính bạn.",
@@ -2226,6 +2277,7 @@
   "Api.Verification Date, Verified By and Effectiveness Result are required.": "Cần nhập Ngày xác minh, Người xác minh và Kết quả hiệu quả.",
   "Api.You do not have permission to view performance reviews.": "Bạn không có quyền xem đánh giá hiệu suất.",
   "Api.Your account is not allowed to sign this approval.": "Tài khoản của bạn không được phép ký mục này.",
+
   "Status.New": "Mới",
   "Status.OnGoing": "Đang thực hiện",
   "Status.Completed": "Hoàn thành",
@@ -2264,6 +2316,7 @@
   "Status.Hold": "Tạm giữ",
   "Status.PASS": "ĐẠT",
   "Status.FAIL": "KHÔNG ĐẠT",
+
   "Opt.Workmanship": "Tay nghề",
   "Opt.Appearance": "Ngoại quan",
   "Opt.Material": "Chất liệu",
@@ -2457,6 +2510,17 @@
   "Opt.Turkish": "Tiếng Thổ Nhĩ Kỳ",
   "Opt.Exporter": "Nhà xuất khẩu",
   "Opt.Supplier": "Nhà cung cấp",
+  "Opt.Dimension / Weight Out of Specification": "Kích thước / Trọng lượng sai thông số",
+  "Opt.Packaging Damage / Packing Defect": "Hư hỏng bao bì / Lỗi đóng gói",
+  "Opt.Rust / Corrosion / Oxidation": "Gỉ sét / Ăn mòn / Oxy hóa",
+  "Opt.Sharp Edge / Burr / Safety Hazard": "Cạnh sắc / Ba via / Nguy cơ an toàn",
+  "Opt.Stain / Dirt / Contamination": "Vết bẩn / Bụi bẩn / Nhiễm bẩn",
+  "Opt.Mould / Mildew / Moisture Damage": "Nấm mốc / Mốc meo / Hư do ẩm",
+  "Opt.Poor Welding / Joint / Adhesion Defect": "Lỗi hàn / mối nối / bám dính",
+  "Opt.Incorrect Product / Material / Component": "Sai sản phẩm / vật liệu / linh kiện",
+  "Opt.Incorrect / Label / Marking / Instructions": "Sai nhãn / ký hiệu / hướng dẫn",
+  "Opt.Other Defects": "Lỗi khác",
+
   "Date.MonthShort1": "Th1",
   "Date.MonthShort2": "Th2",
   "Date.MonthShort3": "Th3",
@@ -2495,15 +2559,18 @@
   "Date.Day4": "Thứ Năm",
   "Date.Day5": "Thứ Sáu",
   "Date.Day6": "Thứ Bảy",
+
   "Customers.TabGeneral": "Thông tin chung & Liên hệ",
   "Customers.TabReportSettings": "Cài đặt báo cáo",
   "Customers.CompanyEmail": "Email công ty",
   "Customers.Countries": "Quốc gia",
+
   "Vendors.TabGeneral": "Thông tin chung & Liên hệ",
   "Vendors.TabReportSettings": "Cài đặt báo cáo",
   "Vendors.DateCreated": "Ngày tạo",
   "Vendors.Categories": "Danh mục",
   "Vendors.Telephone": "Điện thoại",
+
   "PartyContacts.Title": "Người liên hệ",
   "PartyContacts.SubCustomer": "Những người nhận báo cáo kiểm hàng và thông tin liên quan.",
   "PartyContacts.SubVendor": "Những người nhận báo cáo, lịch kiểm hàng và thông tin liên quan.",
@@ -2521,6 +2588,7 @@
   "PartyContacts.Primary": "Người liên hệ chính",
   "PartyContacts.NameRequired": "Mỗi người liên hệ cần có họ tên.",
   "PartyContacts.MainContactIs": "Người liên hệ chính: {0}",
+
   "PartyReport.TabPPI": "Kiểm trước sản xuất (PPI)",
   "PartyReport.TabDPI": "Kiểm trong sản xuất (DPI)",
   "PartyReport.TabPSI": "Kiểm trước giao hàng (PSI)",
@@ -2596,6 +2664,7 @@
   "PartyReport.SubjectRequired": "Cần nhập tiêu đề email trong Cài đặt báo cáo.",
   "PartyReport.PreviewEmail": "Xem trước email",
   "PartyReport.SaveTemplate": "Lưu mẫu",
+
   "Menu.ProductInspection": "Kiểm sản phẩm",
   "Menu.ContainerLoadingCheck": "Kiểm xếp container",
   "Menu.BottomSummary": "Tổng hợp",
@@ -2603,6 +2672,7 @@
   "Menu.BottomClc": "CLC",
   "Menu.BottomPerformanceTest": "Thử nghiệm",
   "Menu.ClcReports": "Báo cáo CLC",
+
   "Clc.PageTitle": "Kiểm xếp container - Inticoo",
   "Clc.Title": "Kiểm xếp container (CLC)",
   "Clc.ListSub": "Kiểm container 7 điểm và xác nhận xếp hàng",
@@ -2793,6 +2863,7 @@
   "Clc.JobLockedNote": "Job đã được giao và đang/đã kiểm nên không thể sửa yêu cầu.",
   "Clc.ExecModeNote": "Thông tin job do quản lý lập (chỉ xem). Thực hiện kiểm ở các bước tiếp theo.",
   "Clc.Products": "Sản phẩm / hàng trong container",
+
   "Pager.Showing": "Hiển thị {0}–{1} / {2} {3}",
   "Pager.PerPage": "{0} dòng/trang",
   "Pager.Customers": "khách hàng",
@@ -2801,10 +2872,13 @@
   "Pager.Products": "sản phẩm",
   "Pager.Accounts": "tài khoản",
   "Pager.Records": "bản ghi",
+
   "InspectionScheduleSummary.AllVendors": "Tất cả nhà cung cấp",
   "InspectionScheduleSummary.SearchSchedule": "Số job / số PO / mã hàng",
   "InspectionScheduleSummary.ViewDetails": "Xem chi tiết",
+
   "Pager.Schedules": "lịch kiểm",
+
   "InspectionScheduleSummary.TotalSchedules": "Tổng: {0} lịch ({1})",
   "InspectionScheduleSummary.RowsPerPage": "Số dòng mỗi trang",
   "InspectionScheduleSummary.ContainerSize": "Cỡ container",
@@ -2819,6 +2893,7 @@
   "InspectionScheduleSummary.P5": "5. Tình trạng container",
   "InspectionScheduleSummary.P6": "6. Xếp hàng & chằng buộc",
   "InspectionScheduleSummary.P7": "7. Niêm phong cuối",
+
   "Products.ViewTitle": "Thông tin sản phẩm",
   "Products.ViewDetails": "Chi tiết sản phẩm",
   "Products.ViewVendor": "Thông tin nhà cung cấp",
@@ -2834,16 +2909,21 @@
   "Products.ViewLmm": "L (mm)",
   "Products.ViewWmm": "W (mm)",
   "Products.ViewHmm": "H (mm)",
+
   "Customers.ViewTitle": "Thông tin khách hàng",
+
   "Vendors.ViewTitle": "Thông tin nhà cung cấp",
   "Vendors.ViewSection": "Thông tin công ty",
+
   "Api.The user limit of your plan has been reached. Deactivate a user or contact Inticoo to upgrade your plan.": "Đã đạt giới hạn người dùng của gói. Hãy khóa bớt một người dùng hoặc liên hệ Inticoo để nâng gói.",
   "Api.The storage limit of your plan has been reached. Delete unused files or contact Inticoo to upgrade your plan.": "Đã hết dung lượng lưu trữ của gói. Hãy xóa bớt tệp không dùng hoặc liên hệ Inticoo để nâng gói.",
+
   "Users.PlanLabel": "Gói",
   "Users.PlanActiveUsers": "Người dùng đang hoạt động",
   "Users.PlanStorage": "Dung lượng",
   "Users.PlanLimitReached": "Đã đạt hạn mức của gói — không thể thêm người dùng hoặc tệp mới. Liên hệ Inticoo để nâng gói.",
   "Users.PlanLimitNear": "Bạn sắp chạm hạn mức của gói.",
+
   "Settings.NoBillingAccount": "Thanh toán của tài khoản này do Inticoo quản lý trực tiếp. Vui lòng liên hệ bộ phận hỗ trợ Inticoo để nhận hóa đơn.",
   "Settings.NoSubscription": "Chưa có gói thuê bao đang hoạt động.",
   "Settings.NoInvoices": "Chưa có hóa đơn.",
@@ -2859,10 +2939,14 @@
   "Settings.Tax": "Thuế",
   "Settings.Total": "Tổng cộng",
   "Settings.PaidOn": "Đã thanh toán ngày",
+
   "Status.Paid": "Đã thanh toán",
   "Status.Overdue": "Quá hạn",
   "Status.Refunded": "Đã hoàn tiền",
   "Status.PendingPayment": "Chờ thanh toán",
   "Status.PendingReview": "Chờ duyệt",
-  "Status.Paused": "Tạm dừng"
+  "Status.Paused": "Tạm dừng",
+
+  "ImportExcelButton.PhotosUploaded": "Ảnh đã tải lên",
+  "ImportExcelButton.Warnings": "Cảnh báo ({0})"
 }

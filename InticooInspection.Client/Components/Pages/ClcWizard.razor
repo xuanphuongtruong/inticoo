@@ -94,6 +94,13 @@ else
         else if (_step == 3) { @Step3() }
         else { @Step4() }
         </fieldset>
+        @if (!_jobMode && _step == 1)
+        {
+            @* Nút nằm ngoài fieldset: fieldset bước 1 bị disabled (QC chỉ xem thông tin job) sẽ khóa luôn nút bên trong *@
+            <div class="clc-nav">
+                <button class="clc-btn primary" @onclick="Next" disabled="@_saving">@(_m.Status == "Pending" ? T("Clc.StartInspection") : T("Clc.Next")) &rarr;</button>
+            </div>
+        }
     }
 </div>
 
@@ -225,7 +232,8 @@ else
     bool ValidateStep1()
     {
         _err = "";
-        if (string.IsNullOrWhiteSpace(_m.CustomerName)) _err = T("Clc.ErrCustomer");
+        // Inspector không thấy khách hàng (API trả CustomerName rỗng) và API cũng không bắt buộc ở màn thực hiện
+        if (string.IsNullOrWhiteSpace(_m.CustomerName) && (_jobMode || !_hideCustomer)) _err = T("Clc.ErrCustomer");
         else if (string.IsNullOrWhiteSpace(_m.VendorName)) _err = T("Clc.ErrSupplier");
         else if (string.IsNullOrWhiteSpace(_m.ContainerNo)) _err = T("Clc.ErrContainerNo");
         else if (string.IsNullOrWhiteSpace(_m.ContainerType)) _err = T("Clc.ErrContainerType");
@@ -563,23 +571,16 @@ else
             </div>
         </div>
 
+        @if (_jobMode && !_jobLocked)
+        {
         <div class="clc-nav">
-            @if (_jobMode)
+            @if (_m.Status == "Draft" || Id == 0)
             {
-                @if (!_jobLocked)
-                {
-                    @if (_m.Status == "Draft" || Id == 0)
-                    {
-                        <button class="clc-btn" @onclick="SaveDraft" disabled="@_saving">@T("Clc.SaveDraft")</button>
-                    }
-                    <button class="clc-btn primary" @onclick="SendRequest" disabled="@_saving">@(_m.Status == "Pending" ? T("Common.Save") : T("Clc.SendToInspector"))</button>
-                }
+                <button class="clc-btn" @onclick="SaveDraft" disabled="@_saving">@T("Clc.SaveDraft")</button>
             }
-            else
-            {
-                <button class="clc-btn primary" @onclick="Next" disabled="@(_saving || _readOnly && false)">@(_m.Status == "Pending" ? T("Clc.StartInspection") : T("Clc.Next")) &rarr;</button>
-            }
+            <button class="clc-btn primary" @onclick="SendRequest" disabled="@_saving">@(_m.Status == "Pending" ? T("Common.Save") : T("Clc.SendToInspector"))</button>
         </div>
+        }
     </text>;
 
     // ── Step 2: 7-point + additional checks + seal ──────────────────

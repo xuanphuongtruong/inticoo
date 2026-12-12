@@ -107,7 +107,16 @@
   }
 
   // Gửi: ghép mã vùng + số; server mong Expiry dạng "MM/YY"; chống gửi 2 lần
-  form.addEventListener('submit', function () {
+  form.addEventListener('submit', function (e) {
+    // Kiểm tra ngay trên trình duyệt: gửi lên server rồi mới báo lỗi thì ô mật khẩu bị xóa (cố ý, không trả mật khẩu về HTML)
+    if (pw) {
+      var v = pw.value, min = Number(pw.dataset.min || 8);
+      var weak = v && (v.length < min || !/\p{Lu}/u.test(v) || !/\p{Ll}/u.test(v) || !/\p{Nd}/u.test(v) || !/[^\p{L}\p{Nd}]/u.test(v));
+      pw.setCustomValidity(weak ? pw.dataset.msg : '');
+    }
+    var terms = form.querySelector('input[name="Input.AcceptTerms"]');
+    if (terms) terms.setCustomValidity(terms.checked ? '' : terms.dataset.msg);
+    if (!form.reportValidity()) { e.preventDefault(); return; }
     var l = local ? local.value.trim() : '';
     $('phoneFull').value = !l ? '' : (l.charAt(0) === '+' || !dial ? l : dial.value + ' ' + l);
     if (exp) exp.value = exp.value.replace(/\s/g, '');

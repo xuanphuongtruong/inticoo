@@ -28,6 +28,10 @@ public static class Ui
     /// <summary>Icon gói theo mã gói (thiết kế: Basic = nhóm người, Business = cột, Professional = tòa nhà).</summary>
     public static string PlanIcon(string code) => code switch { "basic" => "users", "business" => "barchart", _ => "building" };
 
+    /// <summary>Ảnh icon gói (wwwroot/img/plans/basic|business|professional.png). Gói khác dùng ảnh Professional.</summary>
+    public static IHtmlContent PlanImg(string code) =>
+        new HtmlString($"<img src=\"/img/plans/{(code is "basic" or "business" ? code : "professional")}.png?v=1\" alt=\"\" />");
+
     /// <summary>Nội dung 1 mục Resources theo ngôn ngữ đang xem. Mục chưa có bản dịch nào cho ngôn ngữ này
     /// thì thử tra câu tiếng Anh trong file dịch của website (nội dung mặc định đã được dịch sẵn ở đó).</summary>
     public static (string Title, string? Summary, string? Body, string? Button) Res(ResourceItem r, Loc l)

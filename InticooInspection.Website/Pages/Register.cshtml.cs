@@ -25,6 +25,7 @@ public class RegisterModel : PageModel
     public bool CardEnabled => _gateway.Available;
     public bool PayPalEnabled => _paypal.Available;
     public bool Closed { get; set; }
+    public int MinPasswordLength { get; set; } = 8;
     public string? Error { get; set; }
     public List<string> EnabledLanguages { get; set; } = new();
 
@@ -33,6 +34,7 @@ public class RegisterModel : PageModel
         Plans = await _db.Plans.AsNoTracking().Include(p => p.Modules).ThenInclude(m => m.Module).Where(p => p.IsActive).OrderBy(p => p.SortOrder).ToListAsync();
         Modules = await _db.Modules.AsNoTracking().OrderBy(m => m.SortOrder).ToListAsync();
         Closed = !await _settings.GetBoolAsync("reg.allowSelf");
+        MinPasswordLength = await _settings.GetIntAsync("security.minPasswordLength", 8);
         var all = await _settings.AllAsync();
         EnabledLanguages = LocalizationStore.Supported.Where(l => all.GetValueOrDefault("lang." + l, "true") == "true").ToList();
         if (EnabledLanguages.Count == 0) EnabledLanguages.Add("en");

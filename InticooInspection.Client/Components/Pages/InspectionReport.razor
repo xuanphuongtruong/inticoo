@@ -884,9 +884,9 @@ else if (_data != null)
                         var _qps = _qcData?.ProductSpec;
                         var _dims = new (string Lbl, double Ref, double? Act)[]
                         {
-                            (T("InspectionReport.LengthL"), _data.ProductSpec.SizeL, _qps?.SpecL is > 0 ? _qps.SpecL : _data.ProductSpec.ActualSizeL),
-                            (T("InspectionReport.WidthW"),  _data.ProductSpec.SizeW, _qps?.SpecW is > 0 ? _qps.SpecW : _data.ProductSpec.ActualSizeW),
-                            (T("InspectionReport.HeightH"), _data.ProductSpec.SizeH, _qps?.SpecH is > 0 ? _qps.SpecH : _data.ProductSpec.ActualSizeH),
+                            (T("InspectionReport.LengthL"), _data.ProductSpec.SizeL ?? 0, _qps?.SpecL is > 0 ? _qps.SpecL : _data.ProductSpec.ActualSizeL),
+                            (T("InspectionReport.WidthW"),  _data.ProductSpec.SizeW ?? 0, _qps?.SpecW is > 0 ? _qps.SpecW : _data.ProductSpec.ActualSizeW),
+                            (T("InspectionReport.HeightH"), _data.ProductSpec.SizeH ?? 0, _qps?.SpecH is > 0 ? _qps.SpecH : _data.ProductSpec.ActualSizeH),
                         };
                         <div class="rpt-sub-desc">@T("InspectionReport.ProductSizeDesc")</div>
                         <div class="rpt-size-wrap">
@@ -2270,10 +2270,11 @@ else if (_data != null)
 
     public class ProductSpecDto
     {
-        public double SizeL               { get; set; }
-        public double SizeW               { get; set; }
-        public double SizeH               { get; set; }
-        public double Weight              { get; set; }
+        // Cột DB cho phép null (job tạo không kèm kích thước, API tự tạo dòng khi lưu kết quả QC) → phải nullable
+        public double? SizeL              { get; set; }
+        public double? SizeW              { get; set; }
+        public double? SizeH              { get; set; }
+        public double? Weight             { get; set; }
         public double? ActualSizeL        { get; set; }   // cột riêng: kích thước thực đo (mm)
         public double? ActualSizeW        { get; set; }
         public double? ActualSizeH        { get; set; }

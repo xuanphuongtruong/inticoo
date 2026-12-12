@@ -14,7 +14,7 @@
     var isLast = i == ordered.Count - 1 && ordered.Count > 1;
     <div class="plan @(p.IsPopular ? "pop" : "") @(isLast ? "pro" : "")">
         @if (p.IsPopular) { <span class="pop-bar">@L["Most Popular"]</span> }
-        <div class="ph"><span class="ic">@Icons.Svg(Ui.PlanIcon(p.Code))</span><div><h3>@p.Name</h3><small>@L[p.Tagline]</small></div></div>
+        <div class="ph"><span class="ic">@Ui.PlanImg(p.Code)</span><div><h3>@p.Name</h3><small>@L[p.Tagline]</small></div></div>
         <div class="price">US$ @p.MonthlyPrice.ToString("N0") <small>/ @L["month"]</small></div>
         <div class="yr">@L["or"] US$ @p.AnnualPrice.ToString("N0") / @L["year"] @if (save > 0) { <span class="save">@L["Save"] @save%</span> }</div>
         <ul class="ticks">

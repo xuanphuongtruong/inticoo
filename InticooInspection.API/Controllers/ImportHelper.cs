@@ -98,6 +98,61 @@ namespace InticooInspection.API.Controllers
             };
         }
 
+        /// <summary>Giờ "HH:mm": nhận ô kiểu giờ/ngày-giờ của Excel, số thập phân (phần của ngày) hoặc chữ "8:30".
+        /// Sai định dạng → <paramref name="invalid"/> = true.</summary>
+        public static string? GetTime(IXLWorksheet sheet, int rowNum, Dictionary<string, int> map, string key, out bool invalid)
+        {
+            invalid = false;
+            int col;
+            if (!map.TryGetValue(key, out col) && !map.TryGetValue(key + "*", out col)) return null;
+            var cell = sheet.Cell(rowNum, col);
+            if (cell.IsEmpty()) return null;
+            TimeSpan? t = cell.DataType switch
+            {
+                XLDataType.TimeSpan => cell.GetTimeSpan(),
+                XLDataType.DateTime => cell.GetDateTime().TimeOfDay,
+                XLDataType.Number   => TimeSpan.FromDays(cell.GetDouble() % 1),
+                _ => TimeSpan.TryParse(cell.GetString().Trim(), CultureInfo.InvariantCulture, out var ts) ? ts : null,
+            };
+            if (t == null || t.Value < TimeSpan.Zero || t.Value >= TimeSpan.FromDays(1)) { invalid = true; return null; }
+            var r = TimeSpan.FromMinutes(Math.Round(t.Value.TotalMinutes));
+            return $"{(int)r.TotalHours % 24:D2}:{r.Minutes:D2}";
+        }
+
+        /// <summary>Tách 1 ô thành danh sách (ngăn bằng ; , xuống dòng) — dùng cho nhiều link ảnh, nhiều mã khách...</summary>
+        public static List<string> GetList(IXLWorksheet sheet, int rowNum, Dictionary<string, int> map, string key,
+                                           params char[] separators)
+        {
+            var s = GetStr(sheet, rowNum, map, key);
+            if (s == null) return new List<string>();
+            if (separators.Length == 0) separators = new[] { ';', ',', '\n', '\r' };
+            return s.Split(separators, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        /// <summary>
+        /// Ảnh chèn trong sheet, nhóm theo dòng của ô góc trên-trái (Excel: Insert → Pictures → Place over Cells).
+        /// Ảnh kiểu "Place in Cell" (Excel 365) không phải drawing nên ClosedXML không thấy.
+        /// </summary>
+        public static Dictionary<int, List<ClosedXML.Excel.Drawings.IXLPicture>> ReadPicturesByRow(IXLWorksheet sheet)
+        {
+            var result = new Dictionary<int, List<ClosedXML.Excel.Drawings.IXLPicture>>();
+            foreach (var pic in sheet.Pictures)
+            {
+                var row = pic.TopLeftCell?.Address.RowNumber ?? 0;
+                if (row <= 0) continue;
+                if (!result.TryGetValue(row, out var list)) result[row] = list = new();
+                list.Add(pic);
+            }
+            foreach (var list in result.Values)
+                list.Sort((a, b) => (a.TopLeftCell.Address.ColumnNumber, a.Left).CompareTo((b.TopLeftCell.Address.ColumnNumber, b.Left)));
+            return result;
+        }
+
+        /// <summary>Sheet theo tên (không phân biệt hoa thường), null nếu không có.</summary>
+        public static IXLWorksheet? FindSheet(XLWorkbook wb, string name)
+            => wb.Worksheets.FirstOrDefault(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase));
+
         public static bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email)) return false;
@@ -107,7 +162,9 @@ namespace InticooInspection.API.Controllers
 
         /// <param name="lang">Ngôn ngữ người dùng (en/vi/zh/ms) — dịch tiêu đề cột, xem ImportTemplateLocalizer.</param>
         /// <param name="headerRow">Dòng tiêu đề cột của template (Inspector = 3, còn lại = 1).</param>
-        public static IActionResult ServeTemplate(IWebHostEnvironment env, string fileName, string? lang = null, int headerRow = 1)
+        /// <param name="enrich">Bổ sung lúc tải (vd. đổ danh sách khách/nhà cung cấp thật vào sheet Lists + dropdown).</param>
+        public static IActionResult ServeTemplate(IWebHostEnvironment env, string fileName, string? lang = null, int headerRow = 1,
+                                                  Action<XLWorkbook>? enrich = null)
         {
             // Ưu tiên Templates/ đi kèm bản build API; fallback wwwroot/templates (cách cũ)
             var path = Path.Combine(AppContext.BaseDirectory, "Templates", fileName);
@@ -118,6 +175,15 @@ namespace InticooInspection.API.Controllers
 
             var bytes = InticooInspection.API.Services.ImportTemplateLocalizer.Localize(
                 System.IO.File.ReadAllBytes(path), lang, headerRow);
+            if (enrich != null)
+            {
+                using var input = new MemoryStream(bytes);
+                using var wb = new XLWorkbook(input);
+                enrich(wb);
+                using var output = new MemoryStream();
+                wb.SaveAs(output);
+                bytes = output.ToArray();
+            }
             return new FileContentResult(bytes,
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
             {

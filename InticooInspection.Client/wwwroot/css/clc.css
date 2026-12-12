@@ -233,3 +233,7 @@ body:has(.clc-list .m-cards) .clc-sub { color:#6b7c9c; }
     .clc-ptable tfoot td[data-l]::before { content:attr(data-l) ": "; font-size:11px; font-weight:600; color:#51638a; }
     .clc-ptable tfoot td:last-child { display:none; }
 }
+
+/* Nút Template / Import Excel cạnh "+ New Job" trên danh sách CLC */
+.clc-head-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+@media (max-width: 760px) { .clc-head-actions { width:100%; } }

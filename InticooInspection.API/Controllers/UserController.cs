@@ -717,9 +717,14 @@ namespace InticooInspection.API.Controllers
                         PostalCode          = row.PostalCode,
                         CustomerId          = row.CustomerId,
                         PageAccess          = row.PageAccess,
+                        Department          = row.Department,
+                        Position            = row.Position,
                         IsActive            = row.IsActive ?? true,
                         CreatedAt           = DateTime.UtcNow,
                     };
+                    // Nhiều khách hàng được xem: "CP000001;CP000002" hoặc "*" (tất cả) — cùng quy tắc màn Create User
+                    if (!string.IsNullOrWhiteSpace(row.CustomerIds))
+                        ApplyAccess(user, null, row.CustomerIds.Replace(';', ','));
                     if (user.IsActive) await Limits.EnsureUsersAsync();   // vượt hạn mức gói → dòng này báo lỗi
                     var result = await _userManager.CreateAsync(user, row.Password!);
                     if (!result.Succeeded)
@@ -774,6 +779,9 @@ namespace InticooInspection.API.Controllers
                 PageAccess          = ImportHelper.GetStr(sheet, rowNum, map, "PageAccess"),
                 IsActive            = ImportHelper.GetBool(sheet, rowNum, map, "IsActive"),
                 Role                = ImportHelper.GetStr(sheet, rowNum, map, "Role"),
+                Department          = ImportHelper.GetStr(sheet, rowNum, map, "Department"),
+                Position            = ImportHelper.GetStr(sheet, rowNum, map, "Position"),
+                CustomerIds         = ImportHelper.GetStr(sheet, rowNum, map, "CustomerIds"),
             };
 
         }
@@ -892,6 +900,9 @@ namespace InticooInspection.API.Controllers
         public string?   PageAccess          { get; set; }
         public bool?     IsActive            { get; set; }
         public string?   Role                { get; set; }
+        public string?   Department          { get; set; }
+        public string?   Position            { get; set; }
+        public string?   CustomerIds         { get; set; }
         public bool IsEmpty() =>
             string.IsNullOrWhiteSpace(InspectorId) && string.IsNullOrWhiteSpace(FullName) &&
             string.IsNullOrWhiteSpace(Email) && string.IsNullOrWhiteSpace(Password);

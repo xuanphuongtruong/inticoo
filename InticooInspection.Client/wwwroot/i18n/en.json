@@ -134,6 +134,7 @@
   "Common.Next": "Next →",
   "Common.Prev": "← Prev",
   "Common.Auto": "Auto",
+
   "Login.PageTitle": "Sign In - Inticoo Inspection",
   "Login.Title": "Login",
   "Login.Username": "Username",
@@ -152,6 +153,7 @@
   "Login.Company": "Company",
   "Login.ChooseCompany": "This account belongs to more than one company. Please choose your company and sign in again.",
   "Login.Error.CompanyInactive": "Your company account is not active. Please contact Inticoo support.",
+
   "Menu.Dashboard": "Dashboard",
   "Menu.JobRequest": "Job Requests",
   "Menu.NewInspection": "New Inspection",
@@ -169,12 +171,16 @@
   "Menu.DefectManagement": "Defect Management",
   "Menu.PerformanceTest": "Performance Test",
   "Menu.LoginAccount": "Login Account",
+
   "Nav.Summary": "Summary",
   "Nav.Defects": "Defects",
+
   "Customers.KpiTotal": "Total",
   "Customers.ChipAll": "All",
+
   "Settings.SavedOk": "Changes saved.",
   "Settings.SaveFailed": "Could not save changes. Please try again.",
+
   "Common.Address": "Address",
   "Common.Reset": "Reset",
   "Common.DateJoined": "Date Joined",
@@ -185,10 +191,12 @@
   "Common.InspectionTypeDisabledNote": "Some inspection types are disabled in Settings and cannot be selected. Please choose an enabled type.",
   "Common.AccountStatus": "Account Status",
   "Common.AllType": "All Type",
+
   "Menu.Settings": "Settings",
   "Menu.InspectionDefectSettings": "Inspection & Defect Management Settings",
   "Menu.BillingInvoices": "Billing & Invoices",
   "Menu.SystemSettings": "System Settings",
+
   "Settings.SaveChanges": "Save Changes",
   "Settings.Enabled": "Enabled",
   "Settings.Disabled": "Disabled",
@@ -342,8 +350,10 @@
   "Settings.NumberFormat": "Number format",
   "Settings.DecimalPlaces": "Default decimal places",
   "Settings.LandingPage": "Dashboard landing page",
+
   "PerformanceTestMasterAdmin.MTotal": "Total Tests",
   "PerformanceTestMasterAdmin.MCategories": "Categories",
+
   "Layout.Menu": "Menu",
   "Layout.ChangePassword": "Change Password",
   "Layout.SignOut": "Sign Out",
@@ -352,10 +362,12 @@
   "Layout.CollapseMenu": "Collapse menu",
   "Layout.Collapse": "Collapse",
   "Layout.Copyright": "© 2026 Inticoo. All Rights Reserved.",
+
   "Role.Admin": "Admin",
   "Role.Inspector": "Inspector",
   "Role.Customer": "Customer",
   "Role.User": "User",
+
   "ChangePassword.TipUseAtLeast8Characters": "Tip: use at least 8 characters with a mix of letters, numbers, and symbols.",
   "ChangePassword.UpdatePassword": "Update Password",
   "ChangePassword.Updating": "Updating...",
@@ -384,6 +396,7 @@
   "ChangePassword.NewPasswordMustBeAtLeast": "New password must be at least 6 characters.",
   "ChangePassword.PleaseEnterNewPassword": "Please enter a new password.",
   "ChangePassword.PleaseEnterYourCurrentPassword": "Please enter your current password.",
+
   "Customers.ThisActionCannotBeUndone": "This action cannot be undone.",
   "Customers.AreYouSureYouWantTo": "Are you sure you want to delete",
   "Customers.DeleteCustomer": "Delete Customer",
@@ -448,6 +461,7 @@
   "Customers.SaveChanges": "Save Changes",
   "Customers.CreateCustomer": "Create Customer",
   "Customers.EditCustomer": "Edit Customer",
+
   "Dashboard.NoShipmentRecorded": "No shipment recorded.",
   "Dashboard.OfTotal": "% of Total",
   "Dashboard.QtyShipped": "Qty Shipped",
@@ -520,6 +534,7 @@
   "Dashboard.KeyVolumeResources": "Key Volume & Resources",
   "Dashboard.DefectsCAPA": "Defects & CAPA",
   "Dashboard.ContainerLoadingCheckCLC": "Container Loading Check (CLC)",
+
   "DefectClosureReport.QualityPeopleReliableResultsSustainableSupply": "Quality People | Reliable Results | Sustainable Supply Chain",
   "DefectClosureReport.ThankYouForPartneringWithInticoo": "Thank you for partnering with Inticoo.",
   "DefectClosureReport.NoRecurrenceWasObservedDuringFollow": "No recurrence was observed during follow-up inspection.",
@@ -605,6 +620,7 @@
   "DefectClosureReport.CAPAOPEN": "CAPA OPEN",
   "DefectClosureReport.CAPAINPROGRESS": "CAPA IN PROGRESS",
   "DefectClosureReport.Loading": "Loading…",
+
   "DefectEdit.Next": "Next",
   "DefectEdit.CloseDefect": "✓ Close Defect",
   "DefectEdit.ReopenDefect": "Reopen Defect",
@@ -744,6 +760,7 @@
   "DefectEdit.InspectionLabel": "Inspection:",
   "DefectEdit.ClearSignaturePersonWillNeedTo": "Clear the {0} signature? The person will need to sign again.",
   "DefectEdit.DeleteDefectThisPermanentlyDeletesCAPA": "Delete defect {0}? This permanently deletes the CAPA record and signatures.",
+
   "DefectInspection.Due": "· Due {0}",
   "DefectInspection.QtyPcsStatus": "Qty: {0} pcs · Status:",
   "DefectInspection.DefectsAreOpenedAutomaticallyWhenQuantity": "Defects are opened automatically when the quantity reaches the threshold, or add one manually.",
@@ -756,6 +773,7 @@
   "DefectInspection.InspectionDefectsInticoo": "Inspection Defects - Inticoo",
   "DefectInspection.InProgress": "In Progress",
   "DefectInspection.Loading": "Loading…",
+
   "DefectManagement.OpenCAPA": "Open {0} CAPA",
   "DefectManagement.NewCAPAWillBeOpened": "new CAPA will be opened:",
   "DefectManagement.Inspections": "inspections.",
@@ -814,6 +832,7 @@
   "DefectManagement.Show": "Show",
   "DefectManagement.PerPage": "per page",
   "DefectManagement.RangeRecords": "{0} – {1} of {2} records",
+
   "InspectionDetail.NoStepsDefined": "No steps defined.",
   "InspectionDetail.Steps": "Steps ({0})",
   "InspectionDetail.Steps2": "{0} / {1} steps",
@@ -827,6 +846,7 @@
   "InspectionDetail.InspectionDetailInticoo": "Inspection Detail - Inticoo",
   "InspectionDetail.UpdatingStep": "Updating step...",
   "InspectionDetail.UpdatingStatus": "Updating status...",
+
   "InspectionEdit.AddRemark": "Add remark...",
   "InspectionEdit.RemarkEditable": "Remark (editable)",
   "InspectionEdit.PerformanceTestRowDetails": "Performance Test — Row {0} Details",
@@ -927,6 +947,7 @@
   "InspectionEdit.AutoFilledFromProduct": "Auto-filled from Product",
   "InspectionEdit.AutoFilledWhenSelectingID": "Auto-filled when selecting ID",
   "InspectionEdit.PackagingIdentification": "Packaging & Identification",
+
   "InspectionNew.AddRemark": "Add remark...",
   "InspectionNew.RemarkEditable": "Remark (editable)",
   "InspectionNew.PerformanceTestRowDetails": "Performance Test — Row {0} Details",
@@ -1014,6 +1035,7 @@
   "InspectionNew.AutoFilledFromProduct": "Auto-filled from Product",
   "InspectionNew.AutoFilledWhenSelectingID": "Auto-filled when selecting ID",
   "InspectionNew.PackagingIdentification": "Packaging & Identification",
+
   "InspectionQC.AreYouSureYouWantTo": "Are you sure you want to exit?",
   "InspectionQC.ExitInspection": "Exit Inspection",
   "InspectionQC.InspectionReportPreview": "Inspection Report Preview",
@@ -1210,6 +1232,14 @@
   "InspectionQC.AddPhoto": "Add Photo",
   "InspectionQC.FinalResultTitle": "Final Result",
   "InspectionQC.SelectTheInspectionResult": "Select the inspection result",
+  "InspectionQC.RemovePhoto": "Remove photo",
+  "InspectionQC.TapToCircle": "Tap the photo to circle the defect; drag a circle to move it.",
+  "InspectionQC.Circle": "Circle",
+  "InspectionQC.CircleSize": "Size",
+  "InspectionQC.Undo": "Undo",
+  "InspectionQC.ClearCircles": "Clear",
+  "InspectionQC.Adding": "Adding...",
+
   "InspectionReport.WwwInticooCom": "www.inticoo.com",
   "InspectionReport.ResultsPresentedHereinReflectFindingsAt": "The results presented herein reflect findings at the time and place of inspection. This report does not release the seller or manufacturer from obligations, nor affect the buyer’s right to claim for defects not identified or arising later. It is not shipment evidence, and client approval is required before release.",
   "InspectionReport.End": "End",
@@ -1349,6 +1379,7 @@
   "InspectionReport.Shape": "Shape",
   "InspectionReport.Material": "Material",
   "InspectionReport.Hangtag": "Hangtag",
+
   "InspectionScheduleSummary.File": "File",
   "InspectionScheduleSummary.ProductReferences": "Product References",
   "InspectionScheduleSummary.NoJobs": "No jobs",
@@ -1418,6 +1449,7 @@
   "InspectionScheduleSummary.PPI": "PPI",
   "InspectionScheduleSummary.OverdueInspections": "Overdue inspections",
   "InspectionScheduleSummary.DownloadAll": "Download All",
+
   "Inspections.ConfirmCancel": "Confirm Cancel",
   "Inspections.Cancelling": "Cancelling...",
   "Inspections.Cancelled": "Cancelled",
@@ -1469,6 +1501,7 @@
   "Inspections.AllVendors": "All Vendors",
   "Inspections.ShowingRange": "Showing {0}–{1} of {2} inspections",
   "Inspections.PerPage": "{0} per page",
+
   "InspectorProfile.CV": "CV",
   "InspectorProfile.ProfilePhoto": "Profile Photo",
   "InspectorProfile.Attachments": "Attachments",
@@ -1562,6 +1595,7 @@
   "InspectorProfile.ToolsHardware": "Tools & Hardware",
   "InspectorProfile.CV2": "📄 CV",
   "InspectorProfile.Location": "Location",
+
   "InspectorReview.DefectDetectionRateTotalDefectsFound": "Defect Detection Rate = total defects found ÷ total AQL samples inspected × 100.",
   "InspectorReview.AnnualOnTimeInspectionAchievement": "Annual On-Time Inspection Achievement",
   "InspectorReview.TotalDefectDetectionRate": "Total Defect Detection Rate",
@@ -1602,11 +1636,13 @@
   "InspectorReview.LatestInspections": "Latest Inspections",
   "InspectorReview.NewThisYear": "New this year",
   "InspectorReview.VsLastYear": "vs {0}",
+
   "InspectorReviews.ReviewInspectorPerformanceMonthlyYearlyInspectio": "Review inspector performance · Monthly & yearly inspection metrics",
   "InspectorReviews.InspectorReviews": "Inspector Reviews",
   "InspectorReviews.InspectorReviewsInticoo": "Inspector Reviews - Inticoo",
   "InspectorReviews.Inspectors": "Inspectors",
   "InspectorReviews.SearchPlaceholder": "Search inspector name, code, country...",
+
   "MailSettings.YourEmailGmailCom": "your-email@gmail.com",
   "MailSettings.RecipientEmail": "Recipient email",
   "MailSettings.SendTestEmailWithCURRENTSettings": "Send a test email with the CURRENT settings to check that SMTP works. If you just saved, refresh first to make sure the new settings are used.",
@@ -1659,6 +1695,7 @@
   "MailSettings.NextNDays": "next {0} days",
   "MailSettings.ClearDBSettingsAppWillFall": "Clear DB settings? The app will fall back to Environment Variables. Are you sure?",
   "MailSettings.FailedToLoadSettings": "Failed to load settings: ",
+
   "MailTest.FAIL": "❌ FAIL",
   "MailTest.OK": "✅ OK",
   "MailTest.Error": "Error",
@@ -1777,6 +1814,7 @@
   "MailTest.SendReportEmailForInspection": "Send report email for inspection {0} (#{1})?{2}",
   "MailTest.SendEmailToCustomer": "Send email to customer {0}?",
   "MailTest.SendEmailToVendor": "Send email to vendor {0}?",
+
   "PerformanceTestMasterAdmin.Deleting": "Deleting...",
   "PerformanceTestMasterAdmin.ThisActionCannotBeUndone": "This action cannot be undone.",
   "PerformanceTestMasterAdmin.DeleteRecord": "Delete record:",
@@ -1822,6 +1860,7 @@
   "PerformanceTestMasterAdmin.OpenFileFailed2": "Open file failed: {0}",
   "PerformanceTestMasterAdmin.CannotOpenFileServerReturned": "Cannot open file. Server returned {0}.",
   "PerformanceTestMasterAdmin.LastUpdated": "Last Updated",
+
   "Products.ThisActionCannotBeUndone": "This action cannot be undone.",
   "Products.ConfirmDelete": "Confirm Delete",
   "Products.ProductPhoto": "Product Photo",
@@ -1888,6 +1927,7 @@
   "Products.DoNotUseInReport": "Do not use in report",
   "Products.OnlySelectedPhotoInReport": "Only the selected photo will be shown on the inspection report. You can still upload up to 8 photos.",
   "Products.Photo": "Photo",
+
   "Users.ThisActionCannotBeUndone": "This action cannot be undone.",
   "Users.AreYouSureYouWantTo": "Are you sure you want to delete",
   "Users.DeleteAccount": "Delete Account",
@@ -1972,6 +2012,7 @@
   "Users.AllCountries": "All Countries",
   "Users.Reset": "Reset",
   "Users.TotalAccounts": "Total Accounts",
+
   "VendorReview.ClosedCAPAsIssuedCAPAs100": "Closed CAPAs ÷ Issued CAPAs × 100",
   "VendorReview.CAPAClosureRate": "CAPA Closure Rate (%)",
   "VendorReview.TotalDefectsTotalShipmentQty100": "Total Defects ÷ Total Shipment Qty × 100",
@@ -2035,11 +2076,13 @@
   "VendorReview.VendorQualityMetricsInspectionResults": "Vendor Quality Metrics & Inspection Results",
   "VendorReview.ContainerLoadingCheck": "Container Loading Check",
   "VendorReview.VendorPerformanceOverview": "Vendor Performance Overview",
+
   "VendorReviews.PerformanceOverviewVendorQualityMetricsInspectio": "Performance overview · Vendor quality metrics & inspection results",
   "VendorReviews.VendorReviews": "Vendor Reviews",
   "VendorReviews.VendorReviewsInticoo": "Vendor Reviews - Inticoo",
   "VendorReviews.Vendors": "Vendors",
   "VendorReviews.SearchPlaceholder": "Search vendor name, code, country...",
+
   "Vendors.ThisActionCannotBeUndone": "This action cannot be undone.",
   "Vendors.AreYouSureYouWantTo": "Are you sure you want to delete",
   "Vendors.DeleteVendor": "Delete Vendor",
@@ -2116,12 +2159,15 @@
   "Vendors.DragDropFilesHereOr": "Drag & drop files here, or",
   "Vendors.PDFJPGPNGXLSXDOCXMax": "PDF, JPG, PNG, XLSX, DOCX  ·  Max 20 MB / file",
   "Vendors.DragDropFactoryEvaluationFilesOr": "Drag & drop factory evaluation files, or",
+
   "ComboBox.NoMatches": "No matches",
+
   "CartonPackingEditor.PackingQuantity": "Packing Quantity",
   "CartonPackingEditor.EGCarton": "e.g. Carton A",
   "CartonPackingEditor.OuterPacking": "Outer Packing",
   "CartonPackingEditor.InnerPacking": "Inner Packing",
   "CartonPackingEditor.Carton": "Carton {0} / {1}",
+
   "ImportExcelButton.Errors": "Errors",
   "ImportExcelButton.Identifier": "Identifier",
   "ImportExcelButton.Row": "Row",
@@ -2139,15 +2185,19 @@
   "ImportExcelButton.FileIsTooLargeMaximumSize": "File is too large. Maximum size is {0}MB.",
   "ImportExcelButton.OnlyXlsxOrXlsmFilesAre": "Only .xlsx or .xlsm files are allowed.",
   "ImportExcelButton.CannotDownloadTemplatePleaseContactAdministrator": "Cannot download template. Please contact administrator.",
+
   "PageAccessGuard.YouDonTHavePermissionTo": "You don't have permission to view this page. Redirecting...",
   "PageAccessGuard.AccessDenied": "Access Denied",
   "PageAccessGuard.CheckingPermissions": "Checking permissions...",
+
   "PrintReportButton.PrintOrSaveThisReportAs": "Print or save this report as PDF",
   "PrintReportButton.PrintSaveReport": "Print / Save Report",
+
   "ReviewDirectory.NoFound": "No {0} found.",
   "ReviewDirectory.Total": "Total {0}",
   "ReviewDirectory.Reset": "Reset",
   "ReviewDirectory.AllCountries": "All Countries",
+
   "SignaturePadModal.ByConfirmingYouAgreeThisElectronic": "By confirming, you agree this electronic signature is legally binding for this defect closure report. The time of signing is recorded.",
   "SignaturePadModal.SignHere": "Sign here",
   "SignaturePadModal.EGQAManager": "e.g. QA Manager",
@@ -2160,6 +2210,7 @@
   "SignaturePadModal.ConfirmSignature": "✓ Confirm Signature",
   "SignaturePadModal.Saving": "Saving…",
   "SignaturePadModal.Signature": "Signature",
+
   "Api.Alternate email is required when 'Use Alternate Email' is selected.": "Alternate email is required when 'Use Alternate Email' is selected.",
   "Api.Cannot close a defect whose actions are Not Effective.": "Cannot close a defect whose actions are Not Effective.",
   "Api.Cannot delete your own account.": "Cannot delete your own account.",
@@ -2226,6 +2277,7 @@
   "Api.Verification Date, Verified By and Effectiveness Result are required.": "Verification Date, Verified By and Effectiveness Result are required.",
   "Api.You do not have permission to view performance reviews.": "You do not have permission to view performance reviews.",
   "Api.Your account is not allowed to sign this approval.": "Your account is not allowed to sign this approval.",
+
   "Status.New": "New",
   "Status.OnGoing": "On Going",
   "Status.Completed": "Completed",
@@ -2264,6 +2316,7 @@
   "Status.Hold": "Hold",
   "Status.PASS": "PASS",
   "Status.FAIL": "FAIL",
+
   "Opt.Workmanship": "Workmanship",
   "Opt.Appearance": "Appearance",
   "Opt.Material": "Material",
@@ -2457,6 +2510,17 @@
   "Opt.Turkish": "Turkish",
   "Opt.Exporter": "Exporter",
   "Opt.Supplier": "Supplier",
+  "Opt.Dimension / Weight Out of Specification": "Dimension / Weight Out of Specification",
+  "Opt.Packaging Damage / Packing Defect": "Packaging Damage / Packing Defect",
+  "Opt.Rust / Corrosion / Oxidation": "Rust / Corrosion / Oxidation",
+  "Opt.Sharp Edge / Burr / Safety Hazard": "Sharp Edge / Burr / Safety Hazard",
+  "Opt.Stain / Dirt / Contamination": "Stain / Dirt / Contamination",
+  "Opt.Mould / Mildew / Moisture Damage": "Mould / Mildew / Moisture Damage",
+  "Opt.Poor Welding / Joint / Adhesion Defect": "Poor Welding / Joint / Adhesion Defect",
+  "Opt.Incorrect Product / Material / Component": "Incorrect Product / Material / Component",
+  "Opt.Incorrect / Label / Marking / Instructions": "Incorrect / Label / Marking / Instructions",
+  "Opt.Other Defects": "Other Defects",
+
   "Date.MonthShort1": "Jan",
   "Date.MonthShort2": "Feb",
   "Date.MonthShort3": "Mar",
@@ -2495,15 +2559,18 @@
   "Date.Day4": "Thursday",
   "Date.Day5": "Friday",
   "Date.Day6": "Saturday",
+
   "Customers.TabGeneral": "General Information & Contacts",
   "Customers.TabReportSettings": "Report Settings",
   "Customers.CompanyEmail": "Company Email",
   "Customers.Countries": "Countries",
+
   "Vendors.TabGeneral": "General Information & Contacts",
   "Vendors.TabReportSettings": "Report Settings",
   "Vendors.DateCreated": "Date Created",
   "Vendors.Categories": "Categories",
   "Vendors.Telephone": "Telephone",
+
   "PartyContacts.Title": "Contacts",
   "PartyContacts.SubCustomer": "People who receive inspection reports and other communications.",
   "PartyContacts.SubVendor": "People who receive inspection reports, inspection schedules and other communications.",
@@ -2521,6 +2588,7 @@
   "PartyContacts.Primary": "Main Contact",
   "PartyContacts.NameRequired": "Every contact needs a name.",
   "PartyContacts.MainContactIs": "Main Contact Person: {0}",
+
   "PartyReport.TabPPI": "Pre-production Inspection (PPI)",
   "PartyReport.TabDPI": "During Production Inspection (DPI)",
   "PartyReport.TabPSI": "Pre-shipment Inspection (PSI)",
@@ -2596,6 +2664,7 @@
   "PartyReport.SubjectRequired": "Email subject is required in Report Settings.",
   "PartyReport.PreviewEmail": "Preview Email",
   "PartyReport.SaveTemplate": "Save Template",
+
   "Menu.ProductInspection": "Product Inspection",
   "Menu.ContainerLoadingCheck": "Container Loading Check",
   "Menu.BottomSummary": "Summary",
@@ -2603,6 +2672,7 @@
   "Menu.BottomClc": "CLC",
   "Menu.BottomPerformanceTest": "Performance Test",
   "Menu.ClcReports": "CLC Reports",
+
   "Clc.PageTitle": "Container Loading Check - Inticoo",
   "Clc.Title": "Container Loading Check (CLC)",
   "Clc.ListSub": "7-point container inspection and loading verification",
@@ -2793,6 +2863,7 @@
   "Clc.JobLockedNote": "This job has already been sent to the inspector, so the request can no longer be edited.",
   "Clc.ExecModeNote": "Job details are set by the manager (read only). Carry out the inspection in the next steps.",
   "Clc.Products": "Products / Items in Container",
+
   "Pager.Showing": "Showing {0}–{1} of {2} {3}",
   "Pager.PerPage": "{0} per page",
   "Pager.Customers": "customers",
@@ -2801,10 +2872,13 @@
   "Pager.Products": "products",
   "Pager.Accounts": "accounts",
   "Pager.Records": "records",
+
   "InspectionScheduleSummary.AllVendors": "All vendors",
   "InspectionScheduleSummary.SearchSchedule": "Job No. / PO No. / Model",
   "InspectionScheduleSummary.ViewDetails": "View Details",
+
   "Pager.Schedules": "schedules",
+
   "InspectionScheduleSummary.TotalSchedules": "Total: {0} schedules ({1})",
   "InspectionScheduleSummary.RowsPerPage": "Rows per page",
   "InspectionScheduleSummary.ContainerSize": "Container Size",
@@ -2819,6 +2893,7 @@
   "InspectionScheduleSummary.P5": "5. Container Condition",
   "InspectionScheduleSummary.P6": "6. Loading & Securing",
   "InspectionScheduleSummary.P7": "7. Final Sealing",
+
   "Products.ViewTitle": "Product Information",
   "Products.ViewDetails": "Product Details",
   "Products.ViewVendor": "Vendor Information",
@@ -2834,16 +2909,21 @@
   "Products.ViewLmm": "L (mm)",
   "Products.ViewWmm": "W (mm)",
   "Products.ViewHmm": "H (mm)",
+
   "Customers.ViewTitle": "Customer Information",
+
   "Vendors.ViewTitle": "Vendor Information",
   "Vendors.ViewSection": "Company Information",
+
   "Api.The user limit of your plan has been reached. Deactivate a user or contact Inticoo to upgrade your plan.": "The user limit of your plan has been reached. Deactivate a user or contact Inticoo to upgrade your plan.",
   "Api.The storage limit of your plan has been reached. Delete unused files or contact Inticoo to upgrade your plan.": "The storage limit of your plan has been reached. Delete unused files or contact Inticoo to upgrade your plan.",
+
   "Users.PlanLabel": "Plan",
   "Users.PlanActiveUsers": "Active users",
   "Users.PlanStorage": "Storage",
   "Users.PlanLimitReached": "Your plan limit has been reached — new users or files cannot be added. Contact Inticoo to upgrade your plan.",
   "Users.PlanLimitNear": "You are close to the limit of your plan.",
+
   "Settings.NoBillingAccount": "Billing for this account is managed directly by Inticoo. Please contact Inticoo support for invoices.",
   "Settings.NoSubscription": "No active subscription.",
   "Settings.NoInvoices": "No invoices yet.",
@@ -2859,10 +2939,14 @@
   "Settings.Tax": "Tax",
   "Settings.Total": "Total",
   "Settings.PaidOn": "Paid on",
+
   "Status.Paid": "Paid",
   "Status.Overdue": "Overdue",
   "Status.Refunded": "Refunded",
   "Status.PendingPayment": "Pending Payment",
   "Status.PendingReview": "Pending Review",
-  "Status.Paused": "Paused"
+  "Status.Paused": "Paused",
+
+  "ImportExcelButton.PhotosUploaded": "Photos uploaded",
+  "ImportExcelButton.Warnings": "Warnings ({0})"
 }

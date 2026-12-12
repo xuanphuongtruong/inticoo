@@ -931,12 +931,18 @@ namespace InticooInspection.API.Controllers
                 nextNum = n + 1;
 
             var seenCodes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            // Trùng tên nhà cung cấp (đã có hoặc lặp trong file) → lỗi dòng, không ghi đè
+            var existingNames = new HashSet<string>(await _db.Vendors.Select(v => v.Name).ToListAsync(),
+                                                    StringComparer.OrdinalIgnoreCase);
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             int created = 0;
 
             foreach (var row in rows)
             {
                 var rowErrs = new List<string>();
                 if (string.IsNullOrWhiteSpace(row.Name)) rowErrs.Add("Name is required.");
+                else if (existingNames.Contains(row.Name.Trim())) rowErrs.Add($"Vendor '{row.Name}' already exists in system.");
+                else if (!seenNames.Add(row.Name.Trim())) rowErrs.Add($"Duplicate Name '{row.Name}' in file.");
                 if (!string.IsNullOrEmpty(row.ContactEmail) && !ImportHelper.IsValidEmail(row.ContactEmail))
                     rowErrs.Add("ContactEmail format is invalid.");
 

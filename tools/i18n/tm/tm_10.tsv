@@ -59,6 +59,16 @@ Assembly Error	Lỗi lắp ráp	组装错误	Kesilapan pemasangan
 Instability / Functional Defect	Không ổn định / Lỗi chức năng	不稳定 / 功能缺陷	Tidak stabil / Kecacatan fungsi
 Dimension Out of Specification	Kích thước sai thông số	尺寸超出规格	Dimensi di luar spesifikasi
 Packaging Damage	Hư hỏng bao bì	包装损坏	Kerosakan pembungkusan
+Dimension / Weight Out of Specification	Kích thước / Trọng lượng sai thông số	尺寸 / 重量超出规格	Dimensi / Berat di luar spesifikasi
+Packaging Damage / Packing Defect	Hư hỏng bao bì / Lỗi đóng gói	包装损坏 / 装箱缺陷	Kerosakan pembungkusan / Kecacatan pembungkusan
+Rust / Corrosion / Oxidation	Gỉ sét / Ăn mòn / Oxy hóa	生锈 / 腐蚀 / 氧化	Karat / Kakisan / Pengoksidaan
+Sharp Edge / Burr / Safety Hazard	Cạnh sắc / Ba via / Nguy cơ an toàn	锐边 / 毛刺 / 安全隐患	Tepi tajam / Burr / Bahaya keselamatan
+Stain / Dirt / Contamination	Vết bẩn / Bụi bẩn / Nhiễm bẩn	污渍 / 脏污 / 污染	Kesan kotoran / Kotoran / Pencemaran
+Mould / Mildew / Moisture Damage	Nấm mốc / Mốc meo / Hư do ẩm	霉菌 / 发霉 / 受潮损坏	Kulat / Lapuk / Kerosakan lembapan
+Poor Welding / Joint / Adhesion Defect	Lỗi hàn / mối nối / bám dính	焊接 / 接合 / 粘接不良	Kecacatan kimpalan / sambungan / lekatan
+Incorrect Product / Material / Component	Sai sản phẩm / vật liệu / linh kiện	产品 / 材料 / 部件错误	Produk / Bahan / Komponen salah
+Incorrect / Label / Marking / Instructions	Sai nhãn / ký hiệu / hướng dẫn	标签 / 标记 / 说明书错误	Label / Penandaan / Arahan salah
+Other Defects	Lỗi khác	其他缺陷	Kecacatan lain
 Importer	Nhà nhập khẩu	进口商	Pengimport
 Wholesalers	Nhà bán sỉ	批发商	Pemborong
 Retailers	Nhà bán lẻ	零售商	Peruncit

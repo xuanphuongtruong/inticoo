@@ -50,7 +50,7 @@
         @* Directory: thêm/import theo quyền Create (Module Permissions) *@
         @if (DirCreate)
         {
-        <ImportExcelButton ApiBase="api/products" OnImported="ApplyFilter" />
+        <ImportExcelButton ApiBase="api/products" OnImported="ApplyFilter" MaxSizeMb="100" />
         <button class="btn-add" @onclick="async () => await OpenAddModal()">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                 <path d="M10 4v12M4 10h12"/>
@@ -796,9 +796,17 @@
         try
         {
             var opts = new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var json = await Http.GetStringAsync("api/products?pageSize=500");
-            var r = System.Text.Json.JsonSerializer.Deserialize<Paged<PDto>>(json, opts);
-            _all = r?.Items ?? new();
+            // Tải hết theo từng trang 500 (trước chỉ lấy 1 trang 500 → quá 500 sản phẩm thì phần sau không hiện)
+            var all = new List<PDto>();
+            for (int page = 1; page <= 200; page++)
+            {
+                var json = await Http.GetStringAsync($"api/products?pageSize=500&page={page}");
+                var r = System.Text.Json.JsonSerializer.Deserialize<Paged<PDto>>(json, opts);
+                var items = r?.Items ?? new();
+                all.AddRange(items);
+                if (items.Count < 500 || all.Count >= (r?.Total ?? 0)) break;
+            }
+            _all = all;
             // _categories được load riêng từ api/products/productcategories
             ApplyFilter();
         }

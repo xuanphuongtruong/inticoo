@@ -44,7 +44,7 @@
           var p = plans[i];
           var save = p.MonthlyPrice > 0 ? (int)Math.Round((1 - p.AnnualPrice / (p.MonthlyPrice * 12)) * 100) : 0;
           <th><div class="ph-card @(i == plans.Count - 1 && plans.Count > 1 ? "pro" : "")">
-            <div class="ph"><span class="ic">@Icons.Svg(Ui.PlanIcon(p.Code))</span><div><h3>@p.Name</h3><small>@L[p.Tagline]</small></div></div>
+            <div class="ph"><span class="ic">@Ui.PlanImg(p.Code)</span><div><h3>@p.Name</h3><small>@L[p.Tagline]</small></div></div>
             <div class="price" style="color:@(i == plans.Count - 1 && plans.Count > 1 ? "var(--purple)" : "var(--blue)")">US$ @p.MonthlyPrice.ToString("N0") <small>/ @L["month"]</small></div>
             <div class="yr">@L["or"] US$ @p.AnnualPrice.ToString("N0") / @L["year"] @if (save > 0) { <span class="save">@L["Save"] @save%</span> }</div>
             <a class="btn @(p.IsPopular ? "" : "ghost") block" href="/register?plan=@p.Code">@L["Register & Subscribe"]</a>

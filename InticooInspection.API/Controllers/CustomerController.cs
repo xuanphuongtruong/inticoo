@@ -119,17 +119,7 @@ namespace InticooInspection.API.Controllers
                 return BadRequest(new { message = "Alternate email is required when 'Use Alternate Email' is selected." });
             }
 
-            var lastCustomer = await _db.Customers
-                .OrderByDescending(c => c.Id)
-                .FirstOrDefaultAsync();
-
-            int nextNumber = 1;
-            if (lastCustomer != null && lastCustomer.CustomerId.StartsWith("CP"))
-            {
-                var numPart = lastCustomer.CustomerId.Substring(2);
-                if (int.TryParse(numPart, out int parsed))
-                    nextNumber = parsed + 1;
-            }
+            int nextNumber = await NextCustomerNumberAsync();
 
             var customer = new Customer
             {
@@ -286,18 +276,30 @@ namespace InticooInspection.API.Controllers
             if (rows.Count == 0)
                 return BadRequest(new { success = false, message = "No data rows found." });
 
-            var lastC = await _db.Customers.OrderByDescending(c => c.Id).FirstOrDefaultAsync();
-            int nextNum = 1;
-            if (lastC != null && !string.IsNullOrEmpty(lastC.CustomerId) && lastC.CustomerId.StartsWith("CP"))
-                if (int.TryParse(lastC.CustomerId.Substring(2), out int n)) nextNum = n + 1;
+            int nextNum = await NextCustomerNumberAsync();
+
+            // Trùng tên công ty (đã có trong hệ thống hoặc lặp trong file) → lỗi dòng, không ghi đè
+            var existingNames = new HashSet<string>(await _db.Customers.Select(c => c.CompanyName).ToListAsync(),
+                                                    StringComparer.OrdinalIgnoreCase);
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             int created = 0;
             foreach (var row in rows)
             {
                 var rowErrs = new List<string>();
                 if (string.IsNullOrWhiteSpace(row.CompanyName)) rowErrs.Add("CompanyName is required.");
+                else if (existingNames.Contains(row.CompanyName.Trim())) rowErrs.Add($"Customer '{row.CompanyName}' already exists in system.");
+                else if (!seenNames.Add(row.CompanyName.Trim())) rowErrs.Add($"Duplicate CompanyName '{row.CompanyName}' in file.");
                 if (!string.IsNullOrEmpty(row.Email) && !ImportHelper.IsValidEmail(row.Email))
                     rowErrs.Add("Email format is invalid.");
+                var emailType = string.IsNullOrWhiteSpace(row.ReportEmailType) ? "Registered" : row.ReportEmailType.Trim();
+                if (emailType.Equals("Alternate", StringComparison.OrdinalIgnoreCase)) emailType = "Alternate";
+                else if (emailType.Equals("Registered", StringComparison.OrdinalIgnoreCase)) emailType = "Registered";
+                else rowErrs.Add($"ReportEmailType '{row.ReportEmailType}' is not valid. Must be: Registered / Alternate.");
+                if (emailType == "Alternate" && string.IsNullOrWhiteSpace(row.AlternateReportEmail))
+                    rowErrs.Add("AlternateReportEmail is required when ReportEmailType = Alternate.");
+                if (!string.IsNullOrEmpty(row.AlternateReportEmail) && !ImportHelper.IsValidEmail(row.AlternateReportEmail))
+                    rowErrs.Add("AlternateReportEmail format is invalid.");
 
                 if (rowErrs.Count > 0)
                 {
@@ -332,11 +334,13 @@ namespace InticooInspection.API.Controllers
                         Notes         = row.Notes,
                         IsActive      = row.IsActive ?? true,
                         CreatedAt     = DateTime.UtcNow,
-                        ReceiveInspectionReport = true,
-                        ReportEmailType = "Registered",
+                        ReceiveInspectionReport = row.ReceiveInspectionReport ?? true,
+                        ReportEmailType = emailType,
+                        AlternateReportEmail = row.AlternateReportEmail,
                     };
                     _db.Customers.Add(customer);
                     await _db.SaveChangesAsync();
+                    existingNames.Add(customer.CompanyName);
                     nextNum++;
                     created++;
                 }
@@ -348,6 +352,14 @@ namespace InticooInspection.API.Controllers
             }
 
             return Ok(new { success = errors.Count == 0, totalRows = rows.Count, created, failed = errors.Count, errors });
+        }
+
+        /// <summary>Số tiếp theo cho mã CPxxxxxx = số lớn nhất đang có + 1.
+        /// (Trước đây lấy theo bản ghi cuối cùng: bản ghi đó mã rỗng/khác dạng → đếm lại từ CP000001 → trùng mã.)</summary>
+        private async Task<int> NextCustomerNumberAsync()
+        {
+            var codes = await _db.Customers.Where(c => c.CustomerId.StartsWith("CP")).Select(c => c.CustomerId).ToListAsync();
+            return codes.Select(c => int.TryParse(c.Substring(2), out var n) ? n : 0).DefaultIfEmpty(0).Max() + 1;
         }
 
         private static CustomerImportRow ReadCustomerRow(IXLWorksheet sheet, int rowNum, Dictionary<string, int> map)
@@ -374,6 +386,9 @@ namespace InticooInspection.API.Controllers
                 OfficePhone   = ImportHelper.GetStr(sheet, rowNum, map, "OfficePhone"),
                 Notes         = ImportHelper.GetStr(sheet, rowNum, map, "Notes"),
                 IsActive      = ImportHelper.GetBool(sheet, rowNum, map, "IsActive"),
+                ReceiveInspectionReport = ImportHelper.GetBool(sheet, rowNum, map, "ReceiveInspectionReport"),
+                ReportEmailType      = ImportHelper.GetStr(sheet, rowNum, map, "ReportEmailType"),
+                AlternateReportEmail = ImportHelper.GetStr(sheet, rowNum, map, "AlternateReportEmail"),
             };
 
         }
@@ -433,6 +448,9 @@ namespace InticooInspection.API.Controllers
         public string? OfficePhone   { get; set; }
         public string? Notes         { get; set; }
         public bool?   IsActive      { get; set; }
+        public bool?   ReceiveInspectionReport { get; set; }
+        public string? ReportEmailType      { get; set; }
+        public string? AlternateReportEmail { get; set; }
         public bool IsEmpty() =>
             string.IsNullOrWhiteSpace(CompanyName) && string.IsNullOrWhiteSpace(Email) &&
             string.IsNullOrWhiteSpace(TaxCode) && string.IsNullOrWhiteSpace(Phone);
